@@ -33,10 +33,40 @@ static func balance() -> Dictionary:
 	return _balance
 
 
+const MAP_RES := "res://data/map.json"
+const MAP_USER := "user://map.json"
+static var _tex: Dictionary = {}
+
+
+## Mapa: vlastní úprava z Editoru mapy (user://map.json) má přednost před výchozí data/map.json.
 static func map() -> Dictionary:
 	if _map.is_empty():
-		_map = _load("res://data/map.json")
+		if FileAccess.file_exists(MAP_USER):
+			_map = _load(MAP_USER)
+		if _map.is_empty():
+			_map = _load(MAP_RES)
 	return _map
+
+
+static func default_map() -> Dictionary:
+	return _load(MAP_RES)
+
+
+static func reload_map() -> void:
+	_map = {}
+
+
+static func has_user_map() -> bool:
+	return FileAccess.file_exists(MAP_USER)
+
+
+## Načte texturu (s mezipamětí). Prázdná cesta nebo chybějící soubor = null.
+static func tex(path: String) -> Texture2D:
+	if path == "":
+		return null
+	if not _tex.has(path):
+		_tex[path] = load(path) if ResourceLoader.exists(path) else null
+	return _tex[path]
 
 
 static func _load(path: String) -> Dictionary:

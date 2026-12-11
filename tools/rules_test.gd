@@ -73,7 +73,8 @@ func _run() -> void:
 	check(game.sites.size() == 8, "mapa má právě 8 stavebních míst")
 	var c: Vector2 = game.sites[4]
 	var r_s := float(B["buildings"]["strelecka"]["range"])
-	check(abs(c.y - 180.0) <= r_s and abs(c.y - 390.0) <= r_s, "prostřední místo dosáhne střeleckou věží na horní i střední úsek")
+	var pp: PackedVector2Array = game.path_pts
+	check(Geometry2D.get_closest_point_to_segment(c, pp[0], pp[1]).distance_to(c) <= r_s and Geometry2D.get_closest_point_to_segment(c, pp[2], pp[3]).distance_to(c) <= r_s, "prostřední místo dosáhne střeleckou věží na horní i střední úsek")
 	var ok_sites := true
 	for s in game.sites:
 		if game.dist_to_path(s) < game.site_radius + game.path_width / 2:

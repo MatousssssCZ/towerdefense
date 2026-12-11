@@ -1,4 +1,12 @@
 extends Node2D
+
+const Cfg = preload("res://scripts/config.gd")
+## Bez vlastní grafiky pro běžce a obra: ork sprite ve jiné velikosti a barvě.
+const LOOK := {
+	"ork": {"h": 40.0, "tint": Color(1, 1, 1)},
+	"bezec": {"h": 31.0, "tint": Color(1.0, 0.85, 0.45)},
+	"obr": {"h": 64.0, "tint": Color(0.8, 0.62, 0.95)},
+}
 ## Nepřítel: jde po cestě podle ušlé vzdálenosti (progress). Když ho zadrží voják, stojí a bojuje.
 
 var game
@@ -16,6 +24,7 @@ var attack_cd := 0.0
 var flash := 0.0
 var dead := false
 var radius := 10.0
+var facing := 1.0
 
 
 func setup(g, id: String, diff: Dictionary) -> void:
@@ -53,7 +62,10 @@ func update(dt: float) -> void:
 		return
 	attack_cd = attack_interval * 0.5
 	progress += speed * dt
-	position = game.pos_at(progress)
+	var np: Vector2 = game.pos_at(progress)
+	if absf(np.x - position.x) > 0.01:
+		facing = signf(np.x - position.x)
+	position = np
 	queue_redraw()
 	if progress >= game.path_len:
 		game.enemy_leaked(self)
@@ -72,26 +84,21 @@ func take_damage(amount: float) -> void:
 
 
 func _draw() -> void:
-	var col: Color
-	match kind:
-		"ork":
-			col = Color(0.33, 0.62, 0.22)
-			draw_circle(Vector2.ZERO, radius, col)
-			draw_arc(Vector2.ZERO, radius, 0, TAU, 20, Color(0.15, 0.3, 0.1), 2.0)
-		"bezec":
-			col = Color(0.95, 0.75, 0.2)
-			var r := radius
-			draw_colored_polygon(PackedVector2Array([Vector2(r + 3, 0), Vector2(0, r), Vector2(-r, 0), Vector2(0, -r)]), col)
-			draw_polyline(PackedVector2Array([Vector2(r + 3, 0), Vector2(0, r), Vector2(-r, 0), Vector2(0, -r), Vector2(r + 3, 0)]), Color(0.45, 0.3, 0.05), 1.5)
-		"obr":
-			col = Color(0.55, 0.35, 0.65)
-			var rect := Rect2(-radius, -radius, radius * 2, radius * 2)
-			draw_rect(rect, col)
-			draw_rect(rect, Color(0.25, 0.12, 0.3), false, 2.5)
+	var look: Dictionary = LOOK.get(kind, LOOK["ork"])
+	var h: float = look["h"]
+	var t: Texture2D = Cfg.tex("res://assets/sprites/ork.png")
+	var col: Color = look["tint"]
 	if flash > 0.0:
-		draw_circle(Vector2.ZERO, radius + 1, Color(1, 1, 1, 0.75))
+		col = Color(1.6, 1.6, 1.6)
+	if t != null:
+		var w := h * t.get_width() / t.get_height()
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(facing, 1.0))
+		draw_texture_rect(t, Rect2(-w / 2, 8 - h, w, h), false, col)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	else:
+		draw_circle(Vector2.ZERO, radius, Color(0.33, 0.62, 0.22))
 	# Ukazatel zdraví
-	var w := maxf(22.0, radius * 2.0)
-	var y := -radius - 8.0
-	draw_rect(Rect2(-w / 2, y, w, 4), Color(0.15, 0.05, 0.05))
-	draw_rect(Rect2(-w / 2, y, w * clampf(hp / max_hp, 0.0, 1.0), 4), Color(0.85, 0.15, 0.1))
+	var bw := maxf(22.0, radius * 2.0)
+	var y := 2.0 - h
+	draw_rect(Rect2(-bw / 2, y, bw, 4), Color(0.15, 0.05, 0.05))
+	draw_rect(Rect2(-bw / 2, y, bw * clampf(hp / max_hp, 0.0, 1.0), 4), Color(0.85, 0.15, 0.1))

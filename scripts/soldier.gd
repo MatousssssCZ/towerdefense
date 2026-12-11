@@ -1,4 +1,6 @@
 extends Node2D
+
+const Cfg = preload("res://scripts/config.gd")
 ## Voják z kasáren. Zadrží jednoho pozemního nepřítele u vlajky.
 
 const OFFSETS := [Vector2(-14, -8), Vector2(14, -8), Vector2(0, 12), Vector2(0, -16)]
@@ -14,6 +16,7 @@ var target = null
 var attack_cd := 0.0
 var regen_wait := 0.0
 var flash := 0.0
+var facing := 1.0
 
 
 func setup(g, b, i: int) -> void:
@@ -31,6 +34,7 @@ func home() -> Vector2:
 
 func update(dt: float) -> void:
 	flash = maxf(0.0, flash - dt)
+	var before := position
 	var c: Dictionary = barracks.cfg
 	if not alive:
 		respawn_t -= dt
@@ -66,6 +70,10 @@ func update(dt: float) -> void:
 			regen_wait -= dt
 		elif hp < max_hp:
 			hp = minf(max_hp, hp + float(c["regen_hp_per_sec"]) * dt)
+	if target != null and absf(target.position.x - position.x) > 1.0:
+		facing = signf(target.position.x - position.x)
+	elif absf(position.x - before.x) > 0.01:
+		facing = signf(position.x - before.x)
 	queue_redraw()
 
 
@@ -114,10 +122,14 @@ func release_target() -> void:
 
 
 func _draw() -> void:
-	draw_circle(Vector2.ZERO, 7, Color(0.25, 0.45, 0.9))
-	draw_arc(Vector2.ZERO, 7, 0, TAU, 16, Color(0.9, 0.9, 1.0), 1.5)
-	draw_line(Vector2(4, -2), Vector2(11, -9), Color(0.85, 0.85, 0.85), 2.0)
-	if flash > 0.0:
-		draw_circle(Vector2.ZERO, 8, Color(1, 0.3, 0.3, 0.6))
-	draw_rect(Rect2(-9, -14, 18, 3), Color(0.1, 0.1, 0.15))
-	draw_rect(Rect2(-9, -14, 18 * clampf(hp / max_hp, 0.0, 1.0), 3), Color(0.3, 0.85, 0.35))
+	var t: Texture2D = Cfg.tex("res://assets/sprites/vojak.png")
+	var h := 34.0
+	if t != null:
+		var w := h * t.get_width() / t.get_height()
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(facing, 1.0))
+		draw_texture_rect(t, Rect2(-w / 2, 6 - h, w, h), false, Color(1.6, 0.8, 0.8) if flash > 0.0 else Color.WHITE)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	else:
+		draw_circle(Vector2.ZERO, 7, Color(0.25, 0.45, 0.9))
+	draw_rect(Rect2(-9, 1 - h, 18, 3), Color(0.1, 0.1, 0.15))
+	draw_rect(Rect2(-9, 1 - h, 18 * clampf(hp / max_hp, 0.0, 1.0), 3), Color(0.3, 0.85, 0.35))

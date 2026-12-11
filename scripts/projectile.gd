@@ -15,6 +15,10 @@ var t := 0.0
 var height := 0.0
 
 
+func _ready() -> void:
+	z_index = 2
+
+
 func setup_homing(g, k: String, from: Vector2, tgt, spd: float, dmg: float) -> void:
 	game = g
 	kind = k

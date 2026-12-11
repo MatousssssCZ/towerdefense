@@ -197,6 +197,12 @@ func _build_difficulty() -> void:
 		if d == "normalni":
 			b.text += "  (doporučeno)"
 		vb.add_child(b)
+	var ed := _button("Editor mapy (stavební místa a trasa)", func(): game.get_tree().change_scene_to_file("res://scenes/editor.tscn"), 15)
+	vb.add_child(ed)
+	if Cfg.has_user_map():
+		var note := _label("Hraje se tvoje upravená mapa z editoru.", 13)
+		note.add_theme_color_override("font_color", Color(1, 0.85, 0.5))
+		vb.add_child(note)
 
 
 func _build_help() -> void:
@@ -207,7 +213,7 @@ func _build_help() -> void:
 	var t := _label("Jak hrát", 26)
 	vb.add_child(t)
 	var B: Dictionary = Cfg.balance()
-	var txt := "• Stavba: klikni na kamenné místo s křížkem (je jich %d). Kolem něj se objeví 4 budovy s cenou – najetím myši uvidíš popis a dosah, kliknutím hned koupíš.\n" % Cfg.map()["sites"].size()
+	var txt := "• Stavba: klikni na místo s cedulí s kladivem (je jich %d). Kolem něj se objeví 4 budovy s cenou – najetím myši uvidíš popis a dosah, kliknutím hned koupíš.\n" % Cfg.map()["sites"].size()
 	txt += "• Každé místo pojme jednu budovu. Budovy nejde přesouvat, ale jdou kdykoli prodat (i v pauze). Nepoužitá budova vrátí vše, použitá %d %%.\n" % int(round(float(B["used_sell_fraction"]) * 100))
 	txt += "• Kasárna: vojáci stojí u modré vlajky a každý zadrží jednoho nepřítele – ostatní projdou. Vlajku přesuneš kliknutím na ni (nebo přes menu kasáren) a pak kliknutím v dosahu.\n"
 	txt += "• Vlny spouštíš sám tlačítkem „Spustit vlnu“ (Enter). Příprava není časově omezená; vlevo nahoře vidíš složení další vlny.\n"
@@ -328,7 +334,7 @@ func _hint() -> String:
 		return "Ohnivý úder: klikni na cestu. Pravé tlačítko / Esc = zrušit."
 	if game.mode == "rally":
 		return "Klikni, kam mají vojáci jít (v kruhu dosahu kasáren). Pravé tlačítko = zrušit."
-	var t := "Klikni na místo s červeným křížkem a postav budovu."
+	var t := "Klikni na místo s cedulí a postav budovu."
 	if game.paused:
 		t = "PAUZA – boj stojí, stavět a prodávat můžeš dál. Mezerník = pokračovat."
 	return t
@@ -371,6 +377,8 @@ func open_site_menu(site: int) -> void:
 	root.move_child(tip, -1)
 	var c: Vector2 = game.sites[site]
 	var offs := [Vector2(-58, -42), Vector2(58, -42), Vector2(-58, 42), Vector2(58, 42)]
+	if c.y < 112:   # u horní lišty: tlačítka do stran a dolů
+		offs = [Vector2(-112, -6), Vector2(112, -6), Vector2(-58, 52), Vector2(58, 52)]
 	if not game.buildings.has(site):
 		for i in Cfg.BUILDING_ORDER.size():
 			var t: String = Cfg.BUILDING_ORDER[i]
@@ -415,9 +423,9 @@ func _show_tip(text: String, near: Vector2) -> void:
 	tip.visible = true
 	tip.reset_size()
 	var sz := tip.get_combined_minimum_size()
-	var p := near + Vector2(120, -sz.y / 2)
+	var p := near + Vector2(172, -sz.y / 2)
 	if p.x + sz.x > 1276:
-		p.x = near.x - 120 - sz.x
+		p.x = near.x - 172 - sz.x
 	p.y = clampf(p.y, 46, 716 - sz.y)
 	tip.position = p
 

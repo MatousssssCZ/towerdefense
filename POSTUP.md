@@ -17,7 +17,7 @@
 
 | Akce | Jak |
 |---|---|
-| Postavit | klik na kamenné místo s červeným křížkem → jedna ze 4 budov (najetí = popis a dosah) |
+| Postavit | klik na místo s cedulí s kladivem → jedna ze 4 budov (najetí = popis a dosah) |
 | Prodat / cíl střelby | klik na postavenou budovu → Prodat, nebo Cíl: první / nejsilnější |
 | Přesunout vlajku kasáren | klik na modrou vlajku (nebo menu kasáren → Přesunout vlajku) → klik v kruhu dosahu |
 | Spustit vlnu | tlačítko nahoře nebo **Enter** |
@@ -26,10 +26,34 @@
 | Rychlost 1× / 2× | tlačítko nebo **Tab** |
 | Zrušit | pravé tlačítko myši nebo **Esc** |
 
+## Editor mapy
+
+V úvodní nabídce (výběr obtížnosti) klikni na **Editor mapy**.
+
+| Akce | Jak |
+|---|---|
+| Posunout místo nebo bod trasy | režim **1 Posun**, chytit a táhnout (s **Ctrl** se přichytává na mřížku 10 px) |
+| Přidat stavební místo | režim **2 + Místo**, klik |
+| Přidat bod trasy | režim **3 + Bod trasy**, klik u trasy (vloží se do nejbližšího úseku), klik za koncem trasu prodlouží |
+| Smazat | pravé tlačítko na místě nebo bodu |
+| Šířka cesty | **Cesta -** / **Cesta +** (jen pro kontrolu, že místa nejsou na cestě, a míření Ohnivého úderu) |
+| Název místa | vyber místo a přepiš název dole |
+| Uložit | **Uložit** (nebo Ctrl+S), **Hrát** uloží a spustí hru |
+
+- Trasa jde od bodu **Start** (může být mimo obrazovku) přes číslované body do bodu **Brána**. Kdo dojde do Brány, bere životy.
+- Bílý kruh kolem vybraného místa ukazuje dosah střelecké věže (128 px).
+- Editor upozorní, když místo zasahuje do cesty, překrývá se s jiným nebo je mimo obrazovku.
+- **Kam se ukládá:**
+  - Při spuštění z Godotu (F5) se mapa zapíše přímo do projektu, do `data/map.json`.
+  - V hotové hře (.exe) se uloží do tvého profilu Windows (`%APPDATA%\Godot\app_userdata\Pohraniční vesnice – Tower Defense (prototyp)\map.json`) a má přednost před výchozí mapou.
+  - Tlačítko **Výchozí mapa** tvou úpravu smaže a vrátí původní mapu.
+
 ## Co M1 obsahuje
 
-- Mapa: cesta ve tvaru S, vstup vlevo nahoře, brána vpravo dole, **8 stavebních míst** podle tvých červených křížků:
-  2 v horním průchodu, 2 u 1. zatáčky, 1 mezi zatáčkami (dosáhne na oba úseky), 2 u 2. zatáčky, 1 v dolním průchodu na východě.
+- Mapa: tvoje grafika (`assets/map/mapa.jpg`), cesta ve tvaru S, vstup vlevo nahoře, brána vpravo dole, **8 stavebních míst** (cedule s kladivem):
+  2 nad horní cestou, 2 u 1. zatáčky, 1 mezi zatáčkami (dosáhne na oba úseky), 2 u 2. zatáčky, 1 v dolním průchodu.
+- Grafika: tvoje sprity budov, stavebních míst, vojáka a orka (`assets/sprites/`), zatím bez animací. Postavy se jen otáčejí ve směru chůze.
+  Běžec a obr zatím nemají vlastní obrázek. Používají orka v jiné velikosti a barvě (běžec menší a nažloutlý, obr větší a fialový).
 - 4 budovy: střelecká věž, magická věž, dílna (plošné bomby), kasárna (3 vojáci, vlajka).
 - 8 ručně spouštěných vln s náhledem počtů a pořadí, 3 obtížnosti (volí se před hrou, změna = nová partie), Ohnivý úder, pauza, 1×/2×, prodej, nápověda, výhra a prohra se souhrnem.
 - Na konci souhrn: zlato před každou vlnou, nákupy, první únik a doba boje při 1×. Hra se zeptá, co zkusíš příště.
@@ -49,21 +73,22 @@
 
 - Import a spuštění bez chyb.
 - **57 kontrol pravidel** podle TEST.md (`tools/rules_test.gd`): všechny OK.
+- **14 kontrol editoru mapy** (`tools/editor_test.gd`): přesun, přidání a mazání, uložení a načtení ve hře, obnova výchozí mapy. Všechny OK.
 - **Bot** (`tools/autoplay.gd`) odehrál 8 vln, 4 sestavy × 3 obtížnosti. Účet zlata sedí ve všech hrách. Bez obrany hráč prohraje ve vlně 2.
 
 | Sestava | Lehká | Normální | Těžká |
 |---|---|---|---|
-| střelci | výhra, 20 životů, 7:54 | výhra, 20, 8:47 | výhra, 20, 9:41 |
-| kasárna + magie | výhra, 17, 8:28 | výhra, 8, 9:21 | výhra, 8, 10:00 |
-| kasárna + dílna | výhra, 16, 9:16 | výhra, 8, 10:45 | výhra, 5, 12:10 |
-| mix | výhra, 20, 7:48 | výhra, 20, 9:01 | výhra, 20, 10:36 |
+| střelci | výhra, 20 životů, 7:47 | výhra, 20, 8:59 | výhra, 20, 10:33 |
+| kasárna + magie | výhra, 16, 8:33 | výhra, 8, 9:51 | výhra, 8, 10:15 |
+| kasárna + dílna | výhra, 15, 10:10 | výhra, 8, 11:18 | výhra, 2, 14:02 |
+| mix | výhra, 20, 7:49 | výhra, 20, 9:21 | výhra, 17, 11:33 |
 
 (čas = doba boje při 1×)
 
 ## K posouzení (ekonomika M1, na tvou zpětnou vazbu čeká M2)
 
 - S 8 místy má bot všechno postavené zhruba ve vlně 4–5. Před dalšími vlnami mu pak zůstává **600–870 zl nevyužitých** a na konci 1 000–1 250 zl. V M2 tohle zlato spotřebují vylepšení.
-- Boj trvá 8–12 minut při 1×, zadání chce 10–15. Hra je spíš lehčí: bot vyhrál i na Těžké.
+- Boj trvá 8–14 minut při 1×, zadání chce 10–15. Hra je spíš lehčí: bot vyhrál i na Těžké.
 - **Rukou to zatím nikdo nehrál.** Zahraj si a napiš, jak ti sedí ceny, tempo a obtížnost.
 
 ## Export

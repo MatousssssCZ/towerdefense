@@ -13,7 +13,8 @@ Zadání je ve složce `zadani/` (START.md, CLAUDE.md, DESIGN.md, TEST.md, BALAN
 ## Struktura
 
 - `data/balance.json` – čísla ze zadání + `group_gap` a sekce `tuning` (rychlosti střel, dosah zásahu vojáků…).
-- `data/map.json` – cesta a stavební místa.
+- `data/map.json` – cesta, stavební místa a pozadí. Upravuje se v herním editoru (`scenes/editor.tscn`, `scripts/map_editor.gd`); `user://map.json` má přednost.
+- `assets/` – grafika od uživatele (pozadí mapy, sprity). Bez animací. Běžec a obr = obarvený ork.
 - `scripts/game.gd` – logika; simulace běží přes `tick(dt)` (pauza = nevolá se, 2× = dvojnásobné dt).
 - `scripts/hud.gd` – celé UI v kódu. Ostatní skripty: nepřítel, budova, voják, střela, efekt, config.
 
@@ -23,5 +24,6 @@ Zadání je ve složce `zadani/` (START.md, CLAUDE.md, DESIGN.md, TEST.md, BALAN
 godot --headless --path . --import
 godot --headless --path . -s tools/rules_test.gd     # kontroly pravidel, musí být 0 chyb
 godot --headless --path . -s tools/autoplay.gd       # bot: všechny sestavy × obtížnosti, účet zlata
+godot --headless --path . -s tools/editor_test.gd    # editor mapy
 xvfb-run godot --path . --rendering-driver opengl3 -s tools/screenshot.gd -- <složka>   # snímky okna
 ```

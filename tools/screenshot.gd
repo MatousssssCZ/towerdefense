@@ -63,5 +63,12 @@ func _process(_d: float) -> bool:
 			game.tick(0.1)
 		40:
 			_shot("5_souhrn")
+			game.queue_free()
+			var ed = load("res://scenes/editor.tscn").instantiate()
+			ed.write_res = false
+			root.add_child(ed)
+			ed.selected_site = 4
+		46:
+			_shot("6_editor")
 			return true
 	return false

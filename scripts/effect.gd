@@ -10,6 +10,10 @@ var color := Color.WHITE
 var text := ""
 
 
+func _ready() -> void:
+	z_index = 2
+
+
 func update(dt: float) -> void:
 	t += dt
 	queue_redraw()

@@ -69,6 +69,7 @@ func _ready() -> void:
 	_make_decor()
 	world = Node2D.new()
 	world.name = "World"
+	world.y_sort_enabled = true
 	add_child(world)
 	overlay = Node2D.new()
 	overlay.name = "Overlay"
@@ -573,68 +574,46 @@ func _left_click(p: Vector2) -> void:
 # ---------------------------------------------------------------- kreslení
 
 func _make_decor() -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 7
-	var tries := 0
-	while _decor.size() < 46 and tries < 2000:
-		tries += 1
-		var p := Vector2(rng.randf_range(20, 1260), rng.randf_range(60, 710))
-		if dist_to_path(p) < path_width / 2 + 22:
-			continue
-		var ok := true
-		for s in sites:
-			if p.distance_to(s) < site_radius + 26:
-				ok = false
-		if p.x > 1150 and p.y > 470:
-			ok = false   # vesnice
-		if p.x < 470 and p.y < 70:
-			ok = false   # náhled vlny
-		if ok:
-			_decor.append([p, rng.randf_range(9, 16), rng.randi_range(0, 2)])
+	pass   # Pozadí mapy je obrázek (data/map.json → background). Bez něj se kreslí zástupná cesta.
 
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 1280, 720), Color(0.32, 0.46, 0.24))
-	for d in _decor:
-		var p: Vector2 = d[0]
-		var r: float = d[1]
-		if d[2] == 2:
-			draw_circle(p, r * 0.6, Color(0.45, 0.43, 0.4))
-		else:
-			draw_circle(p + Vector2(2, 3), r, Color(0.18, 0.3, 0.14))
-			draw_circle(p, r, Color(0.2, 0.4, 0.17) if d[2] == 0 else Color(0.25, 0.45, 0.2))
-	# cesta
-	draw_polyline(path_pts, Color(0.42, 0.32, 0.2), path_width + 6, true)
-	for p in path_pts:
-		draw_circle(p, (path_width + 6) / 2, Color(0.42, 0.32, 0.2))
-	draw_polyline(path_pts, Color(0.72, 0.6, 0.4), path_width, true)
-	for p in path_pts:
-		draw_circle(p, path_width / 2, Color(0.72, 0.6, 0.4))
-	var font := ThemeDB.fallback_font
-	draw_string(font, Vector2(8, path_pts[0].y - 30), "Vstup »", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(1, 1, 1, 0.85))
-	# vesnice a brána
-	var g := gate_pos
-	for h in [Vector2(1235, 520), Vector2(1250, 665), Vector2(1240, 705)]:
-		draw_rect(Rect2(h.x - 20, h.y - 12, 40, 24), Color(0.75, 0.68, 0.55))
-		draw_colored_polygon(PackedVector2Array([h + Vector2(-24, -12), h + Vector2(24, -12), h + Vector2(0, -30)]), Color(0.6, 0.25, 0.2))
-	draw_rect(Rect2(g.x - 6, g.y - 44, 22, 88), Color(0.45, 0.42, 0.38))
-	draw_rect(Rect2(g.x - 12, g.y - 60, 34, 22), Color(0.4, 0.37, 0.33))
-	draw_rect(Rect2(g.x - 12, g.y + 38, 34, 22), Color(0.4, 0.37, 0.33))
-	draw_rect(Rect2(g.x, g.y - 22, 10, 44), Color(0.45, 0.3, 0.15))
-	draw_string(font, Vector2(g.x - 30, g.y - 66), "Brána", HORIZONTAL_ALIGNMENT_CENTER, 80, 15, Color(1, 1, 1, 0.9))
+	var bg: Texture2D = Cfg.tex(String(M.get("background", "")))
+	if bg != null:
+		draw_texture_rect(bg, Rect2(0, 0, 1280, 720), false)
+	else:
+		draw_rect(Rect2(0, 0, 1280, 720), Color(0.32, 0.46, 0.24))
+		draw_polyline(path_pts, Color(0.42, 0.32, 0.2), path_width + 6, true)
+		for p in path_pts:
+			draw_circle(p, (path_width + 6) / 2, Color(0.42, 0.32, 0.2))
+		draw_polyline(path_pts, Color(0.72, 0.6, 0.4), path_width, true)
+		for p in path_pts:
+			draw_circle(p, path_width / 2, Color(0.72, 0.6, 0.4))
 	# stavební místa
 	for i in sites.size():
 		var c: Vector2 = sites[i]
-		draw_circle(c, site_radius, Color(0.5, 0.46, 0.4))
-		draw_arc(c, site_radius, 0, TAU, 32, Color(0.3, 0.27, 0.23), 3.0)
 		if not buildings.has(i):
-			var a := 7.0
-			draw_line(c + Vector2(-a, -a), c + Vector2(a, a), Color(0.85, 0.2, 0.15), 3.0)
-			draw_line(c + Vector2(-a, a), c + Vector2(a, -a), Color(0.85, 0.2, 0.15), 3.0)
+			var t: Texture2D = Cfg.tex("res://assets/sprites/misto_%d.png" % (i % 4 + 1))
+			if t != null:
+				var w := site_radius * 2.8
+				var h := w * t.get_height() / t.get_width()
+				draw_texture_rect(t, Rect2(c.x - w / 2, c.y - h / 2, w, h), false)
+			else:
+				draw_circle(c, site_radius, Color(0.5, 0.46, 0.4))
 		if i == hover_site and phase == Phase.PLAY:
-			draw_arc(c, site_radius + 3, 0, TAU, 32, Color(1, 1, 1, 0.7), 2.0)
+			_ellipse(c, Color(1, 1, 1, 0.8), 2.0, 4.0)
 		if i == selected_site:
-			draw_arc(c, site_radius + 5, 0, TAU, 32, Color(1, 0.9, 0.2), 3.0)
+			_ellipse(c, Color(1, 0.9, 0.2), 3.0, 7.0)
+
+
+func _ellipse(c: Vector2, col: Color, width: float, grow: float) -> void:
+	var pts := PackedVector2Array()
+	var rx := site_radius * 1.4 + grow
+	var ry := site_radius * 0.9 + grow
+	for k in 41:
+		var a := TAU * k / 40.0
+		pts.append(c + Vector2(cos(a) * rx, sin(a) * ry))
+	draw_polyline(pts, col, width, true)
 
 
 func _draw_overlay() -> void:
