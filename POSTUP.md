@@ -1,13 +1,17 @@
 # Pohraniční vesnice – prototyp M1: postup pro Windows
 
-## Spuštění v Godotu
+## Nejrychlejší: hotová hra pro Windows
+
+1. Na GitHubu otevři soubor [`hra/PohranicniVesnice-Windows.zip`](hra/PohranicniVesnice-Windows.zip) a vpravo klikni na **Download raw file** (šipka dolů).
+2. Rozbal ZIP (pravým tlačítkem → *Extrahovat vše*) a spusť `PohranicniVesnice.exe`.
+3. Pokud Windows ukáže „Systém Windows ochránil váš počítač“, klikni na **Další informace → Přesto spustit**. Hra není podepsaná, proto to varování.
+
+## Spuštění v Godotu (pro úpravy)
 
 1. Stáhni projekt: na stránce repozitáře na GitHubu klikni na zelené tlačítko **Code → Download ZIP** a rozbal ho, třeba do `Dokumenty\towerdefense`.
 2. Stáhni **Godot 4.7.2** (standardní verze, ne .NET) z godotengine.org. Je to jeden `.exe`, nic se neinstaluje.
 3. Spusť Godot, v Project Manageru zvol **Import** a vyber soubor `project.godot` z rozbalené složky. Pak **Import & Edit**.
 4. Stiskni **F5**, nebo trojúhelník ▶ vpravo nahoře. Začni na obtížnosti **Normální**.
-
-Hotové sestavení (pokud je u verze přiložené): `PohranicniVesnice.exe` stačí spustit dvojklikem. Windows může upozornit na neznámého vydavatele. Klikni na **Další informace → Přesto spustit**.
 
 ## Ovládání
 
@@ -64,4 +68,4 @@ Hotové sestavení (pokud je u verze přiložené): `PohranicniVesnice.exe` sta�
 
 ## Export
 
-`export_presets.cfg` obsahuje Windows i Web. V Godotu: *Editor → Manage Export Templates → Download*, pak *Project → Export*.
+`export_presets.cfg` obsahuje Windows i Web. Oba exporty jsem v cloudu vyzkoušel. Webová verze běží v Chromiu a načte data. Sám exportuješ v Godotu takto: *Editor → Manage Export Templates → Download*, pak *Project → Export*.
