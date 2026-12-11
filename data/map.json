@@ -1,0 +1,89 @@
+{
+  "note": "Souřadnice v pixelech pro 1280 × 720. Cesta ve tvaru S od vstupu vlevo nahoře k bráně vpravo dole. Stavební místa odpovídají červeným křížkům od hráče (8).",
+  "path": [
+    [
+      -40,
+      180
+    ],
+    [
+      1060,
+      180
+    ],
+    [
+      1060,
+      390
+    ],
+    [
+      220,
+      390
+    ],
+    [
+      220,
+      600
+    ],
+    [
+      1200,
+      600
+    ]
+  ],
+  "site_radius": 26,
+  "path_width": 46,
+  "sites": [
+    {
+      "name": "Horní průchod – západ",
+      "pos": [
+        360,
+        95
+      ]
+    },
+    {
+      "name": "Horní průchod – východ",
+      "pos": [
+        780,
+        95
+      ]
+    },
+    {
+      "name": "1. zatáčka – vnější",
+      "pos": [
+        1160,
+        285
+      ]
+    },
+    {
+      "name": "1. zatáčka – vnitřní",
+      "pos": [
+        950,
+        285
+      ]
+    },
+    {
+      "name": "Mezi zatáčkami (dosáhne na oba úseky)",
+      "pos": [
+        640,
+        285
+      ]
+    },
+    {
+      "name": "2. zatáčka – vnitřní",
+      "pos": [
+        330,
+        495
+      ]
+    },
+    {
+      "name": "2. zatáčka – vnější",
+      "pos": [
+        120,
+        495
+      ]
+    },
+    {
+      "name": "Dolní průchod – východ",
+      "pos": [
+        880,
+        495
+      ]
+    }
+  ]
+}

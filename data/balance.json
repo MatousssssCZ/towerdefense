@@ -1,0 +1,214 @@
+{
+  "note": "Návrh k testování. Sekundy, pixely pro 1280 × 720. Skupina = počet, ID, interval; mezi skupinami 4 s.",
+  "lives": 20,
+  "starting_gold": 160,
+  "wave_reward": 35,
+  "used_sell_fraction": 0.7,
+  "difficulty": {
+    "lehka": {
+      "hp": 0.8,
+      "damage": 0.8
+    },
+    "normalni": {
+      "hp": 1,
+      "damage": 1
+    },
+    "tezka": {
+      "hp": 1.25,
+      "damage": 1.2
+    }
+  },
+  "enemies": {
+    "ork": {
+      "hp": 45,
+      "speed": 45,
+      "damage": 5,
+      "attack_interval": 1,
+      "gold": 5,
+      "leak": 1
+    },
+    "bezec": {
+      "hp": 25,
+      "speed": 85,
+      "damage": 3,
+      "attack_interval": 0.8,
+      "gold": 5,
+      "leak": 1
+    },
+    "obr": {
+      "hp": 320,
+      "speed": 23,
+      "damage": 18,
+      "attack_interval": 1.5,
+      "gold": 18,
+      "leak": 3
+    }
+  },
+  "buildings": {
+    "strelecka": {
+      "cost": 65,
+      "range": 128,
+      "damage": 9,
+      "attack_interval": 0.55
+    },
+    "magicka": {
+      "cost": 95,
+      "range": 136,
+      "damage": 31,
+      "attack_interval": 1.35
+    },
+    "dilna": {
+      "cost": 100,
+      "range": 113,
+      "damage": 19,
+      "attack_interval": 1.7,
+      "blast_radius": 42
+    },
+    "kasarna": {
+      "cost": 75,
+      "rally_range": 100,
+      "soldiers": 3,
+      "soldier_speed": 82,
+      "soldier_hp": 50,
+      "soldier_damage": 4,
+      "attack_interval": 1,
+      "respawn": 9,
+      "regen_delay": 3,
+      "regen_hp_per_sec": 6
+    }
+  },
+  "fire_strike": {
+    "damage": 48,
+    "radius": 65,
+    "uses_per_wave": 1
+  },
+  "waves": [
+    [
+      [
+        12,
+        "ork",
+        2.5
+      ]
+    ],
+    [
+      [
+        6,
+        "ork",
+        2
+      ],
+      [
+        14,
+        "ork",
+        0.65
+      ]
+    ],
+    [
+      [
+        12,
+        "ork",
+        1.3
+      ],
+      [
+        10,
+        "bezec",
+        0.85
+      ]
+    ],
+    [
+      [
+        18,
+        "ork",
+        0.65
+      ],
+      [
+        13,
+        "bezec",
+        0.45
+      ]
+    ],
+    [
+      [
+        1,
+        "obr",
+        1
+      ],
+      [
+        14,
+        "ork",
+        1.4
+      ],
+      [
+        2,
+        "obr",
+        5
+      ]
+    ],
+    [
+      [
+        16,
+        "ork",
+        0.85
+      ],
+      [
+        3,
+        "obr",
+        4
+      ],
+      [
+        14,
+        "bezec",
+        0.65
+      ]
+    ],
+    [
+      [
+        15,
+        "bezec",
+        0.65
+      ],
+      [
+        20,
+        "ork",
+        0.65
+      ],
+      [
+        3,
+        "obr",
+        3
+      ]
+    ],
+    [
+      [
+        22,
+        "ork",
+        0.55
+      ],
+      [
+        17,
+        "bezec",
+        0.45
+      ],
+      [
+        5,
+        "obr",
+        2.5
+      ],
+      [
+        14,
+        "ork",
+        0.45
+      ]
+    ]
+  ],
+  "group_gap": 4,
+  "tuning": {
+    "note": "Doplňková čísla mimo zadání (zvolená v M1, lze měnit).",
+    "arrow_speed": 560,
+    "bolt_speed": 380,
+    "bomb_flight": 0.85,
+    "bomb_arc": 42,
+    "soldier_engage_radius": 60,
+    "contact_distance": 20,
+    "fire_strike_path_tolerance": 40
+  }
+}

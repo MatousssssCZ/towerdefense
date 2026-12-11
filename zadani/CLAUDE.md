@@ -1,0 +1,3 @@
+# Práce pro Claude Code
+Přečti DESIGN.md, BALANCE.json a TEST.md. Vytvoř Godot 4 projekt v GDScriptu s Compatibility rendererem. 2D originální statické zástupné tvary, české UI, bez externích závislostí. Windows primární, web export stejného projektu pro sdílení testu, pokud jsou dostupné šablony. Zjisti verzi Godotu. Nastavení čísel drž v datech.
+M1 dodá kompletní mapu s osmi vlnami a čtyřmi základními budovami. Interně ověř nejprve jednu vlnu a pokračuj do celé mapy. Implementuj M2 až po zadání uživatele a zpětné vazbě k ekonomice M1. U drobností zvol vratné řešení a popiš ho. Ověř import, spuštění a checklist. Pokud Godot či šablony chybí, jasně popiš, co zůstává k ověření, a postup spuštění.
