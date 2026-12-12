@@ -17,6 +17,8 @@ var attack_cd := 0.0
 var regen_wait := 0.0
 var flash := 0.0
 var facing := 1.0
+var walk_t := 0.0
+var fighting := false
 var assisting := false      # útočí na nepřítele, kterého drží jiný voják
 
 
@@ -69,6 +71,7 @@ func update(dt: float) -> void:
 		regen_wait = float(c["regen_delay"])
 		var cd: float = game.contact_distance
 		var d := position.distance_to(target.position)
+		fighting = d <= cd
 		if d > cd:
 			var dest: Vector2 = target.position + (position - target.position).normalized() * (cd - 2.0)
 			position = position.move_toward(dest, spd * dt)
@@ -79,6 +82,7 @@ func update(dt: float) -> void:
 				target.take_damage(float(c["soldier_damage"]))
 				barracks.used = true
 	else:
+		fighting = false
 		position = position.move_toward(home(), spd * dt)
 		if regen_wait > 0.0:
 			regen_wait -= dt
@@ -88,6 +92,10 @@ func update(dt: float) -> void:
 		facing = signf(target.position.x - position.x)
 	elif absf(position.x - before.x) > 0.01:
 		facing = signf(position.x - before.x)
+	if position.distance_to(before) > 0.01:
+		walk_t += dt
+	else:
+		walk_t = 0.0
 	queue_redraw()
 
 
@@ -168,12 +176,18 @@ func release_target() -> void:
 func _draw() -> void:
 	var t: Texture2D = Cfg.tex("res://assets/sprites/vojak.png")
 	var h := 32.0
-	if t != null:
+	var col := Color(1.6, 0.8, 0.8) if flash > 0.0 else Color.WHITE
+	var drawn := false
+	if fighting:
+		drawn = Cfg.draw_anim(self, "vojak", "attack", Cfg.attack_frame("vojak", attack_cd, float(barracks.cfg["attack_interval"])), h, facing, col)
+	else:
+		drawn = Cfg.draw_anim(self, "vojak", "walk", int(walk_t * 1000.0 / Cfg.anim_frame_ms("vojak", "walk")), h, facing, col)
+	if not drawn and t != null:
 		var w := h * t.get_width() / t.get_height()
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(facing, 1.0))
-		draw_texture_rect(t, Rect2(-w / 2, 6 - h, w, h), false, Color(1.6, 0.8, 0.8) if flash > 0.0 else Color.WHITE)
+		draw_texture_rect(t, Rect2(-w / 2, 6 - h, w, h), false, col)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-	else:
+	elif not drawn:
 		draw_circle(Vector2.ZERO, 7, Color(0.25, 0.45, 0.9))
 	draw_rect(Rect2(-9, 1 - h, 18, 3), Color(0.1, 0.1, 0.15))
 	draw_rect(Rect2(-9, 1 - h, 18 * clampf(hp / max_hp, 0.0, 1.0), 3), Color(0.3, 0.85, 0.35))

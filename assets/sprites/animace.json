@@ -1,0 +1,52 @@
+{
+  "ork": {
+    "cell": [
+      81,
+      84
+    ],
+    "foot": [
+      32,
+      81
+    ],
+    "ref_h": 80,
+    "anims": {
+      "walk": {
+        "file": "res://assets/sprites/ork_walk.png",
+        "frames": 8,
+        "frame_ms": 110,
+        "hit_frame": 4
+      },
+      "attack": {
+        "file": "res://assets/sprites/ork_attack.png",
+        "frames": 8,
+        "frame_ms": 140,
+        "hit_frame": 4
+      }
+    }
+  },
+  "vojak": {
+    "cell": [
+      95,
+      93
+    ],
+    "foot": [
+      40,
+      88
+    ],
+    "ref_h": 80,
+    "anims": {
+      "walk": {
+        "file": "res://assets/sprites/vojak_walk.png",
+        "frames": 8,
+        "frame_ms": 110,
+        "hit_frame": 4
+      },
+      "attack": {
+        "file": "res://assets/sprites/vojak_attack.png",
+        "frames": 8,
+        "frame_ms": 110,
+        "hit_frame": 4
+      }
+    }
+  }
+}

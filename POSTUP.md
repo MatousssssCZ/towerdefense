@@ -53,8 +53,11 @@ V úvodní nabídce (výběr obtížnosti) klikni na **Editor mapy**.
 
 - Mapa: tvoje grafika (`assets/map/mapa.jpg`), klikatá lesní cesta zleva doprava k praporcům. Trasu jsem obtáhl přímo podle obrázku.
 - **18 stavebních míst**: všechny pískové ovály namalované na mapě, automaticky nalezené v obrázku.
-- Grafika: tvoje sprity budov a nové malé postavičky vojáka a orka (`assets/sprites/`), zatím bez animací. Postavy se jen otáčejí ve směru chůze.
-  Běžec a obr zatím nemají vlastní obrázek. Používají orka v jiné velikosti a barvě (běžec menší a nažloutlý, obr větší a fialový).
+- Grafika: tvoje sprity budov. Voják a ork mají **animace chůze a útoku** z tvých GIFů (`assets/sprites/*_walk.png`, `*_attack.png`, popis v `animace.json`).
+  - Úder animace sedí přesně na okamžik zásahu. Rychlost útoku řídí `attack_interval` z dat.
+  - Rychlejší nepřítel dělá rychlejší kroky. Postava, která stojí, ukazuje první snímek chůze.
+  - Pauza animace zastaví, 2× je zrychlí.
+  - Běžec a obr zatím nemají vlastní obrázek. Používají orka v jiné velikosti a barvě (běžec menší a nažloutlý, obr větší a fialový), včetně jeho animací.
 - 4 budovy: střelecká věž, magická věž, dílna (plošné bomby), kasárna (3 vojáci, vlajka).
 - 8 ručně spouštěných vln s náhledem počtů a pořadí, 3 obtížnosti (volí se před hrou, změna = nová partie), Ohnivý úder, pauza, 1×/2×, prodej, nápověda, výhra a prohra se souhrnem.
 - Na konci souhrn: zlato před každou vlnou, nákupy, první únik a doba boje při 1×. Hra se zeptá, co zkusíš příště.

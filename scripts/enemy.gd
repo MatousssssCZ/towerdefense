@@ -25,6 +25,8 @@ var flash := 0.0
 var dead := false
 var radius := 10.0
 var facing := 1.0
+var walk_t := 0.0         # čas animace chůze
+var fighting := false     # bojuje s vojákem (animace útoku)
 var lane := 0.0          # posun napříč cestou v px (hlouček vedle sebe)
 
 
@@ -52,9 +54,11 @@ func update(dt: float) -> void:
 	if blocker != null:
 		if not is_instance_valid(blocker) or not blocker.alive or blocker.target != self:
 			blocker = null
+	fighting = false
 	if blocker != null:
 		# Stojí. Útočí, jen když je voják u něj.
 		if blocker.position.distance_to(position) <= game.contact_distance + 3.0:
+			fighting = true
 			attack_cd -= dt
 			if attack_cd <= 0.0:
 				attack_cd += attack_interval
@@ -63,6 +67,7 @@ func update(dt: float) -> void:
 		return
 	attack_cd = attack_interval * 0.5
 	progress += speed * dt
+	walk_t += dt * speed / 45.0   # rychlejší nepřítel = rychlejší kroky
 	var np: Vector2 = game.pos_at(progress) + game.normal_at(progress) * lane
 	if absf(np.x - position.x) > 0.01:
 		facing = signf(np.x - position.x)
@@ -91,12 +96,18 @@ func _draw() -> void:
 	var col: Color = look["tint"]
 	if flash > 0.0:
 		col = Color(1.6, 1.6, 1.6)
-	if t != null:
+	var drawn := false
+	if fighting:
+		drawn = Cfg.draw_anim(self, "ork", "attack", Cfg.attack_frame("ork", attack_cd, attack_interval), h, facing, col, 8.0)
+	else:
+		var f := 0 if blocker != null else int(walk_t * 1000.0 / Cfg.anim_frame_ms("ork", "walk"))
+		drawn = Cfg.draw_anim(self, "ork", "walk", f, h, facing, col, 8.0)
+	if not drawn and t != null:
 		var w := h * t.get_width() / t.get_height()
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(facing, 1.0))
 		draw_texture_rect(t, Rect2(-w / 2, 8 - h, w, h), false, col)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-	else:
+	elif not drawn:
 		draw_circle(Vector2.ZERO, radius, Color(0.33, 0.62, 0.22))
 	# Ukazatel zdraví
 	var bw := maxf(22.0, radius * 2.0)

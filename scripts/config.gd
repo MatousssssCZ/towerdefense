@@ -115,3 +115,62 @@ static func wave_preview(wave: Array) -> String:
 static func time_str(sec: float) -> String:
 	var s := int(roundf(sec))
 	return "%d:%02d" % [s / 60, s % 60]
+
+
+# ---------------------------------------------------------------- animace postav
+
+static var _anim: Dictionary = {}
+
+
+## Popis animací (assets/sprites/animace.json): pásy snímků chůze a útoku.
+static func anim_meta() -> Dictionary:
+	if _anim.is_empty() and FileAccess.file_exists("res://assets/sprites/animace.json"):
+		_anim = _load("res://assets/sprites/animace.json")
+	return _anim
+
+
+static func anim_frames(ch: String, anim: String) -> int:
+	var m: Dictionary = anim_meta().get(ch, {})
+	return int(m.get("anims", {}).get(anim, {}).get("frames", 1))
+
+
+static func anim_frame_ms(ch: String, anim: String) -> float:
+	var m: Dictionary = anim_meta().get(ch, {})
+	return float(m.get("anims", {}).get(anim, {}).get("frame_ms", 110))
+
+
+static func anim_hit_frame(ch: String, anim: String) -> int:
+	var m: Dictionary = anim_meta().get(ch, {})
+	return int(m.get("anims", {}).get(anim, {}).get("hit_frame", 0))
+
+
+## Nakreslí snímek animace tak, že nohy postavy jsou v (0, foot_y).
+## height = výška postavy na obrazovce. Vrací false, když animace chybí.
+static func draw_anim(ci: CanvasItem, ch: String, anim: String, frame: int, height: float, facing: float, col: Color, foot_y := 6.0) -> bool:
+	var m: Dictionary = anim_meta().get(ch, {})
+	if m.is_empty():
+		return false
+	var a: Dictionary = m["anims"].get(anim, {})
+	if a.is_empty():
+		return false
+	var t := tex(String(a["file"]))
+	if t == null:
+		return false
+	var k := height / float(m["ref_h"])
+	var cw := float(m["cell"][0])
+	var chh := float(m["cell"][1])
+	var n := int(a["frames"])
+	var src := Rect2(float(posmod(frame, n)) * cw, 0, cw, chh)
+	var dst := Rect2(-float(m["foot"][0]) * k, foot_y - float(m["foot"][1]) * k, cw * k, chh * k)
+	ci.draw_set_transform(Vector2.ZERO, 0.0, Vector2(facing, 1.0))
+	ci.draw_texture_rect_region(t, dst, src, col)
+	ci.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	return true
+
+
+## Snímek útoku podle odpočtu do dalšího úderu: úder (hit_frame) přesně v okamžiku zásahu.
+static func attack_frame(ch: String, attack_cd: float, interval: float) -> int:
+	var n := anim_frames(ch, "attack")
+	var phase := 1.0 - clampf(attack_cd / maxf(interval, 0.01), 0.0, 1.0)
+	return (anim_hit_frame(ch, "attack") + int(phase * n)) % n
+

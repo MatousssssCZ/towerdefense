@@ -14,7 +14,7 @@ Zadání je ve složce `zadani/` (START.md, CLAUDE.md, DESIGN.md, TEST.md, BALAN
 
 - `data/balance.json` – čísla ze zadání + `group_gap` a sekce `tuning` (rychlosti střel, dosah zásahu vojáků…).
 - `data/map.json` – cesta, stavební místa a pozadí. Upravuje se v herním editoru (`scenes/editor.tscn`, `scripts/map_editor.gd`); `user://map.json` má přednost.
-- `assets/` – grafika od uživatele (pozadí mapy, sprity). Bez animací. Běžec a obr = obarvený ork. Zdrojové obrázky se krájí skriptem mimo repo (alfa kanál, ořez).
+- `assets/` – grafika od uživatele (pozadí mapy, sprity). Animace vojáka a orka: pásy snímků + assets/sprites/animace.json (Cfg.draw_anim, snímek útoku z attack_cd). Běžec a obr = obarvený ork. Zdrojové obrázky se krájí skriptem mimo repo (alfa kanál, ořez).
 - `scripts/game.gd` – logika; simulace běží přes `tick(dt)` (pauza = nevolá se, 2× = dvojnásobné dt).
 - `scripts/hud.gd` – celé UI v kódu. Ostatní skripty: nepřítel, budova, voják, střela, efekt, config.
 
