@@ -592,7 +592,7 @@ func _draw() -> void:
 	# stavební místa
 	for i in sites.size():
 		var c: Vector2 = sites[i]
-		if not buildings.has(i):
+		if not buildings.has(i) and not bool(M.get("sites_in_background", false)):
 			var t: Texture2D = Cfg.tex("res://assets/sprites/misto_%d.png" % (i % 4 + 1))
 			if t != null:
 				var w := site_radius * 2.8
@@ -608,8 +608,8 @@ func _draw() -> void:
 
 func _ellipse(c: Vector2, col: Color, width: float, grow: float) -> void:
 	var pts := PackedVector2Array()
-	var rx := site_radius * 1.4 + grow
-	var ry := site_radius * 0.9 + grow
+	var rx := site_radius * 1.45 + grow
+	var ry := site_radius * 0.6 + grow
 	for k in 41:
 		var a := TAU * k / 40.0
 		pts.append(c + Vector2(cos(a) * rx, sin(a) * ry))

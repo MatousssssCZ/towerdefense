@@ -5,14 +5,14 @@ extends SceneTree
 const DT := 1.0 / 30.0
 const Cfg = preload("res://scripts/config.gd")
 
-# Místa: 0 horní západ, 1 horní východ, 2 zatáčka 1 vnější, 3 zatáčka 1 vnitřní,
-# 4 mezi zatáčkami, 5 zatáčka 2 vnitřní, 6 zatáčka 2 vnější, 7 dolní východ
+# Sestavy = opakovaný vzor budov. Bot staví na místa seřazená podle toho,
+# kolik cesty pokrývají (nejlepší první), dokud nezaplní všechna.
 const PLANS := {
 	"bez obrany": [],
-	"střelci": [[4, "strelecka"], [3, "strelecka"], [5, "strelecka"], [1, "strelecka"], [7, "strelecka"], [0, "strelecka"], [2, "strelecka"], [6, "strelecka"]],
-	"kasárna + magie": [[5, "kasarna"], [4, "magicka"], [3, "magicka"], [7, "kasarna"], [1, "magicka"], [0, "magicka"], [2, "magicka"], [6, "magicka"]],
-	"kasárna + dílna": [[5, "kasarna"], [4, "dilna"], [3, "strelecka"], [7, "dilna"], [1, "dilna"], [0, "strelecka"], [2, "dilna"], [6, "magicka"]],
-	"mix": [[4, "strelecka"], [5, "kasarna"], [3, "magicka"], [7, "dilna"], [1, "strelecka"], [0, "magicka"], [2, "dilna"], [6, "strelecka"]],
+	"střelci": ["strelecka"],
+	"kasárna + magie": ["kasarna", "magicka", "magicka"],
+	"kasárna + dílna": ["kasarna", "dilna", "strelecka"],
+	"mix": ["strelecka", "kasarna", "magicka", "dilna"],
 }
 
 var game
@@ -33,6 +33,7 @@ func _process(_d: float) -> bool:
 
 
 func _run_all() -> void:
+	print("Míst na mapě: %d, délka cesty: %d px" % [game.sites.size(), int(game.path_len)])
 	print("plán | obtížnost | výsledek | životy | vlny | doba boje 1× | max. nevyužité zlato před vlnou | zlato na konci | sedí účet")
 	for plan in PLANS:
 		var diffs: Array = ["normalni"] if plan == "bez obrany" else Cfg.DIFF_ORDER
@@ -46,7 +47,12 @@ func _run_all() -> void:
 func _play(plan: String, diff: String) -> void:
 	game.start_game(diff)
 	game.hud.hide_help()
-	var queue: Array = PLANS[plan].duplicate()
+	var queue: Array = []
+	var pattern: Array = PLANS[plan]
+	if pattern.size() > 0:
+		var order := _sites_by_coverage()
+		for i in order.size():
+			queue.append([order[i], pattern[i % pattern.size()]])
 	var max_unused := 0
 	var steps := 0
 	while game.phase == game.Phase.PLAY and steps < 200000:
@@ -66,7 +72,25 @@ func _play(plan: String, diff: String) -> void:
 	var lives_ok: bool = true
 	all_ok = all_ok and ok and lives_ok
 	var res := "VÝHRA" if game.phase == game.Phase.WON else "prohra"
-	print("%s | %s | %s | %d | %d/8 | %s | %d | %d | %s" % [plan, Cfg.DIFF_NAMES[diff], res, game.lives, game.wave_index, Cfg.time_str(game.battle_time), max_unused, game.gold, "ano" if ok else "NE"])
+	print("%s | %s | %s | %d | %d/8 | %s | %d | %d | %s | postaveno %d" % [plan, Cfg.DIFF_NAMES[diff], res, game.lives, game.wave_index, Cfg.time_str(game.battle_time), max_unused, game.gold, "ano" if ok else "NE", game.buildings.size()])
+
+
+func _sites_by_coverage() -> Array:
+	var r := 128.0
+	var scored: Array = []
+	for i in game.sites.size():
+		var cover := 0.0
+		var d := 0.0
+		while d < game.path_len:
+			if game.pos_at(d).distance_to(game.sites[i]) <= r:
+				cover += 4.0
+			d += 4.0
+		scored.append([cover, i])
+	scored.sort_custom(func(x, y): return x[0] > y[0])
+	var out: Array = []
+	for sc in scored:
+		out.append(sc[1])
+	return out
 
 
 func _try_fire_strike() -> void:

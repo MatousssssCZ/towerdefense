@@ -17,7 +17,7 @@
 
 | Akce | Jak |
 |---|---|
-| Postavit | klik na místo s cedulí s kladivem → jedna ze 4 budov (najetí = popis a dosah) |
+| Postavit | klik na volné stavební místo (pískový ovál) → jedna ze 4 budov (najetí = popis a dosah) |
 | Prodat / cíl střelby | klik na postavenou budovu → Prodat, nebo Cíl: první / nejsilnější |
 | Přesunout vlajku kasáren | klik na modrou vlajku (nebo menu kasáren → Přesunout vlajku) → klik v kruhu dosahu |
 | Spustit vlnu | tlačítko nahoře nebo **Enter** |
@@ -42,6 +42,7 @@ V úvodní nabídce (výběr obtížnosti) klikni na **Editor mapy**.
 
 - Trasa jde od bodu **Start** (může být mimo obrazovku) přes číslované body do bodu **Brána**. Kdo dojde do Brány, bere životy.
 - Bílý kruh kolem vybraného místa ukazuje dosah střelecké věže (128 px).
+- Zaškrtávátko **Cedule**: vypnuté = místa jsou namalovaná přímo v obrázku mapy (současná mapa). Zapnuté = na prázdných místech se kreslí cedule s kladivem. Hodí se pro mapu bez namalovaných míst, nebo když místo posuneš mimo ovál.
 - Editor upozorní, když místo zasahuje do cesty, překrývá se s jiným nebo je mimo obrazovku.
 - **Kam se ukládá:**
   - Při spuštění z Godotu (F5) se mapa zapíše přímo do projektu, do `data/map.json`.
@@ -50,9 +51,9 @@ V úvodní nabídce (výběr obtížnosti) klikni na **Editor mapy**.
 
 ## Co M1 obsahuje
 
-- Mapa: tvoje grafika (`assets/map/mapa.jpg`), cesta ve tvaru S, vstup vlevo nahoře, brána vpravo dole, **8 stavebních míst** (cedule s kladivem):
-  2 nad horní cestou, 2 u 1. zatáčky, 1 mezi zatáčkami (dosáhne na oba úseky), 2 u 2. zatáčky, 1 v dolním průchodu.
-- Grafika: tvoje sprity budov, stavebních míst, vojáka a orka (`assets/sprites/`), zatím bez animací. Postavy se jen otáčejí ve směru chůze.
+- Mapa: tvoje grafika (`assets/map/mapa.jpg`), klikatá lesní cesta zleva doprava k praporcům. Trasu jsem obtáhl přímo podle obrázku.
+- **18 stavebních míst**: všechny pískové ovály namalované na mapě, automaticky nalezené v obrázku.
+- Grafika: tvoje sprity budov a nové malé postavičky vojáka a orka (`assets/sprites/`), zatím bez animací. Postavy se jen otáčejí ve směru chůze.
   Běžec a obr zatím nemají vlastní obrázek. Používají orka v jiné velikosti a barvě (běžec menší a nažloutlý, obr větší a fialový).
 - 4 budovy: střelecká věž, magická věž, dílna (plošné bomby), kasárna (3 vojáci, vlajka).
 - 8 ručně spouštěných vln s náhledem počtů a pořadí, 3 obtížnosti (volí se před hrou, změna = nová partie), Ohnivý úder, pauza, 1×/2×, prodej, nápověda, výhra a prohra se souhrnem.
@@ -60,12 +61,13 @@ V úvodní nabídce (výběr obtížnosti) klikni na **Editor mapy**.
 
 ## Rozhodnutí, která jsem zvolil sám (vše vratné, čísla jsou v `data/`)
 
-- **8 míst místo 6** (tvůj pokyn). Místo u brány ze zadání jsem zrušil, protože tam nebyl křížek. Vrátit ho jde přidáním řádku do `data/map.json`.
+- **18 míst místo 6 ze zadání**: tolik oválů je na tvé mapě. Ubrat nebo přidat je jde v Editoru mapy.
 - Mezi skupinami ve vlně je 4 s (z poznámky v BALANCE.json, uloženo jako `group_gap`).
 - Další vlnu jde spustit až po dočištění předchozí. Odměna +35 zl přijde po dočištění.
 - Ohnivý úder je k dispozici od spuštění vlny do jejího konce. Nepoužitý propadne.
 - Vlajka kasáren kliknutá mimo dosah se posune na okraj dosahu. Po přesunu vojáci pustí své cíle a jdou k vlajce.
 - Voják zadrží nepřítele do 60 px od vlajky. Nepřítel se zastaví, jakmile ho voják „zabere“.
+- **Vojáci si pomáhají.** Voják bez vlastního nepřítele se přidá k souboji kamaráda ze stejných kasáren, ale nepřítele dál drží jen jeden. Bez toho voják (50 HP, 4 poškození/s) prohrál souboj jeden na jednoho s orkem (45 HP, 5 poškození/s) a kasárna nikoho nezastavila. Pravidlo „každý zadrží jednoho“ platí dál.
 - Cíl „nejsilnější“ = nejvyšší max. HP (návrh ze zadání).
 - Doplňková čísla mimo zadání jsou v `data/balance.json` → `tuning`.
 
@@ -78,17 +80,21 @@ V úvodní nabídce (výběr obtížnosti) klikni na **Editor mapy**.
 
 | Sestava | Lehká | Normální | Těžká |
 |---|---|---|---|
-| střelci | výhra, 20 životů, 7:47 | výhra, 20, 8:59 | výhra, 20, 10:33 |
-| kasárna + magie | výhra, 16, 8:33 | výhra, 8, 9:51 | výhra, 8, 10:15 |
-| kasárna + dílna | výhra, 15, 10:10 | výhra, 8, 11:18 | výhra, 2, 14:02 |
-| mix | výhra, 20, 7:49 | výhra, 20, 9:21 | výhra, 17, 11:33 |
+| střelci | výhra, 20 životů, 6:26 | výhra, 20, 6:52 | výhra, 20, 7:48 |
+| kasárna + magie | výhra, 20, 8:46 | výhra, 13, 9:48 | **prohra ve vlně 2** |
+| kasárna + dílna | výhra, 20, 8:41 | výhra, 20, 9:48 | **prohra ve vlně 2** |
+| mix | výhra, 20, 7:47 | výhra, 20, 8:56 | výhra, 20, 9:42 |
+
+Bot staví na místa seřazená podle toho, kolik cesty pokrývají, a postupně zaplní všech 18.
 
 (čas = doba boje při 1×)
 
 ## K posouzení (ekonomika M1, na tvou zpětnou vazbu čeká M2)
 
-- S 8 místy má bot všechno postavené zhruba ve vlně 4–5. Před dalšími vlnami mu pak zůstává **600–870 zl nevyužitých** a na konci 1 000–1 250 zl. V M2 tohle zlato spotřebují vylepšení.
-- Boj trvá 8–14 minut při 1×, zadání chce 10–15. Hra je spíš lehčí: bot vyhrál i na Těžké.
+- S 18 místy se zlato utratí skoro celé. Zbude 0–220 zl před vlnou a na konci 150–600 zl.
+- Cesta je kratší a klikatá, takže věž pokryje víc úseků. **Samí střelci vyhrají všechno bez ztráty života** a boj trvá jen 6,5–8 minut. Zadání chce 10–15 minut.
+- Na Těžké prohraje, kdo začne samotnými kasárnami: vojáci orky zdrží, ale zabíjejí je pomalu.
+- Hra je celkově spíš lehká. Do M2 navrhuju ubrat míst nebo zvýšit počty nepřátel. Rozhodnutí je na tobě, až si to zahraješ.
 - **Rukou to zatím nikdo nehrál.** Zahraj si a napiš, jak ti sedí ceny, tempo a obtížnost.
 
 ## Export

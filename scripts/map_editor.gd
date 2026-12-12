@@ -141,10 +141,10 @@ func problems() -> Array:
 		out.append("Trasa musí mít aspoň 2 body.")
 	for i in sites.size():
 		var p: Vector2 = sites[i]["pos"]
-		if _dist_to_path(p) < site_radius + path_width / 2 - 4:
+		if _dist_to_path(p) < path_width / 2 + 8:
 			out.append("Místo %d zasahuje do cesty." % (i + 1))
 		for j in range(i + 1, sites.size()):
-			if p.distance_to(sites[j]["pos"]) < site_radius * 2.4:
+			if p.distance_to(sites[j]["pos"]) < site_radius * 2.0:
 				out.append("Místa %d a %d se překrývají." % [i + 1, j + 1])
 		if p.x < 0 or p.x > 1280 or p.y < 44 or p.y > 720:
 			out.append("Místo %d je mimo obrazovku." % (i + 1))
@@ -284,14 +284,15 @@ func _draw() -> void:
 		for i in path.size():
 			var p: Vector2 = path[i]
 			var hl := hover_kind == "point" and hover_index == i
-			draw_circle(p, 9 if hl else 7, Color(1, 1, 1) if hl else Color(1, 0.35, 0.25))
-			draw_arc(p, 9 if hl else 7, 0, TAU, 20, Color(0, 0, 0), 1.5)
-			var lab := "Start" if i == 0 else ("Brána" if i == path.size() - 1 else str(i))
-			draw_string(font, p + Vector2(10, -8), lab, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 1, 1))
+			draw_circle(p, 8 if hl else 5, Color(1, 1, 1) if hl else Color(1, 0.35, 0.25))
+			draw_arc(p, 8 if hl else 5, 0, TAU, 20, Color(0, 0, 0), 1.5)
+			var lab := "Start" if i == 0 else ("Brána" if i == path.size() - 1 else (str(i) if hl else ""))
+			if lab != "":
+				draw_string(font, p + Vector2(10, -8), lab, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 1, 1))
 	var tower_range := float(Cfg.balance()["buildings"]["strelecka"]["range"])
 	for i in sites.size():
 		var c: Vector2 = sites[i]["pos"]
-		var t: Texture2D = Cfg.tex("res://assets/sprites/misto_%d.png" % (i % 4 + 1))
+		var t: Texture2D = null if bool(data.get("sites_in_background", false)) else Cfg.tex("res://assets/sprites/misto_%d.png" % (i % 4 + 1))
 		var sel := i == selected_site
 		var hl := hover_kind == "site" and hover_index == i
 		if show_ranges and (sel or hl):
@@ -301,11 +302,13 @@ func _draw() -> void:
 			var w := site_radius * 2.8
 			var h := w * t.get_height() / t.get_width()
 			draw_texture_rect(t, Rect2(c.x - w / 2, c.y - h / 2, w, h), false)
-		else:
-			draw_circle(c, site_radius, Color(0.5, 0.46, 0.4))
 		var col := Color(1, 0.9, 0.2) if sel else (Color(1, 1, 1) if hl else Color(0, 0, 0, 0.5))
-		draw_arc(c, site_radius + 8, 0, TAU, 32, col, 2.5)
-		draw_string(font, c + Vector2(-12, site_radius + 24), str(i + 1), HORIZONTAL_ALIGNMENT_CENTER, 24, 18, Color(1, 1, 1))
+		var ring := PackedVector2Array()
+		for k in 41:
+			var a := TAU * k / 40.0
+			ring.append(c + Vector2(cos(a) * (site_radius * 1.45 + 4), sin(a) * (site_radius * 0.6 + 4)))
+		draw_polyline(ring, col, 2.5, true)
+		draw_string(font, c + Vector2(-12, site_radius + 10), str(i + 1), HORIZONTAL_ALIGNMENT_CENTER, 24, 18, Color(1, 1, 1))
 	if tool == "add_site":
 		draw_arc(mouse_map, site_radius, 0, TAU, 32, Color(0.5, 1, 0.5, 0.8), 2.0)
 	elif tool == "add_point":
@@ -371,6 +374,16 @@ func _build_ui() -> void:
 	cb_p.focus_mode = Control.FOCUS_NONE
 	cb_p.toggled.connect(func(v): show_path = v; queue_redraw())
 	hb.add_child(cb_p)
+	var cb_s := CheckBox.new()
+	cb_s.text = "Cedule"
+	cb_s.tooltip_text = "Zapnuto: na prázdných místech se kreslí cedule s kladivem.\nVypnuto: místa jsou namalovaná přímo v obrázku mapy."
+	cb_s.button_pressed = not bool(data.get("sites_in_background", false))
+	cb_s.focus_mode = Control.FOCUS_NONE
+	cb_s.toggled.connect(func(v):
+		data["sites_in_background"] = not v
+		dirty = true
+		_refresh())
+	hb.add_child(cb_s)
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_child(sp)

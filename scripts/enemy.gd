@@ -3,9 +3,9 @@ extends Node2D
 const Cfg = preload("res://scripts/config.gd")
 ## Bez vlastní grafiky pro běžce a obra: ork sprite ve jiné velikosti a barvě.
 const LOOK := {
-	"ork": {"h": 40.0, "tint": Color(1, 1, 1)},
-	"bezec": {"h": 31.0, "tint": Color(1.0, 0.85, 0.45)},
-	"obr": {"h": 64.0, "tint": Color(0.8, 0.62, 0.95)},
+	"ork": {"h": 34.0, "tint": Color(1, 1, 1)},
+	"bezec": {"h": 27.0, "tint": Color(1.0, 0.85, 0.45)},
+	"obr": {"h": 52.0, "tint": Color(0.8, 0.62, 0.95)},
 }
 ## Nepřítel: jde po cestě podle ušlé vzdálenosti (progress). Když ho zadrží voják, stojí a bojuje.
 

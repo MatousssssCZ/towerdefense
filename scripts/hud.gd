@@ -213,7 +213,7 @@ func _build_help() -> void:
 	var t := _label("Jak hrát", 26)
 	vb.add_child(t)
 	var B: Dictionary = Cfg.balance()
-	var txt := "• Stavba: klikni na místo s cedulí s kladivem (je jich %d). Kolem něj se objeví 4 budovy s cenou – najetím myši uvidíš popis a dosah, kliknutím hned koupíš.\n" % Cfg.map()["sites"].size()
+	var txt := "• Stavba: klikni na volné stavební místo – pískový ovál (je jich %d). Kolem něj se objeví 4 budovy s cenou – najetím myši uvidíš popis a dosah, kliknutím hned koupíš.\n" % Cfg.map()["sites"].size()
 	txt += "• Každé místo pojme jednu budovu. Budovy nejde přesouvat, ale jdou kdykoli prodat (i v pauze). Nepoužitá budova vrátí vše, použitá %d %%.\n" % int(round(float(B["used_sell_fraction"]) * 100))
 	txt += "• Kasárna: vojáci stojí u modré vlajky a každý zadrží jednoho nepřítele – ostatní projdou. Vlajku přesuneš kliknutím na ni (nebo přes menu kasáren) a pak kliknutím v dosahu.\n"
 	txt += "• Vlny spouštíš sám tlačítkem „Spustit vlnu“ (Enter). Příprava není časově omezená; vlevo nahoře vidíš složení další vlny.\n"
@@ -334,7 +334,7 @@ func _hint() -> String:
 		return "Ohnivý úder: klikni na cestu. Pravé tlačítko / Esc = zrušit."
 	if game.mode == "rally":
 		return "Klikni, kam mají vojáci jít (v kruhu dosahu kasáren). Pravé tlačítko = zrušit."
-	var t := "Klikni na místo s cedulí a postav budovu."
+	var t := "Klikni na volné stavební místo (pískový ovál) a postav budovu."
 	if game.paused:
 		t = "PAUZA – boj stojí, stavět a prodávat můžeš dál. Mezerník = pokračovat."
 	return t

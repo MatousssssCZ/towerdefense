@@ -1,4 +1,6 @@
 extends SceneTree
+
+const Cfg = preload("res://scripts/config.gd")
 ## Kontroly pravidel M1 bez okna.
 ## Spuštění: godot --headless --path . -s tools/rules_test.gd
 
@@ -70,14 +72,16 @@ func _run() -> void:
 	print("Kontroly pravidel M1")
 
 	# --- mapa
-	check(game.sites.size() == 8, "mapa má právě 8 stavebních míst")
-	var c: Vector2 = game.sites[4]
+	check(game.sites.size() == Cfg.map()["sites"].size() and game.sites.size() >= 6, "mapa načte všechna stavební místa (%d)" % game.sites.size())
 	var r_s := float(B["buildings"]["strelecka"]["range"])
-	var pp: PackedVector2Array = game.path_pts
-	check(Geometry2D.get_closest_point_to_segment(c, pp[0], pp[1]).distance_to(c) <= r_s and Geometry2D.get_closest_point_to_segment(c, pp[2], pp[3]).distance_to(c) <= r_s, "prostřední místo dosáhne střeleckou věží na horní i střední úsek")
+	var reach := true
+	for s in game.sites:
+		if game.dist_to_path(s) > r_s:
+			reach = false
+	check(reach, "z každého místa dosáhne střelecká věž na cestu")
 	var ok_sites := true
 	for s in game.sites:
-		if game.dist_to_path(s) < game.site_radius + game.path_width / 2:
+		if game.dist_to_path(s) < game.path_width / 2 + 8:
 			ok_sites = false
 	check(ok_sites, "žádné stavební místo neleží na cestě")
 

@@ -17,6 +17,7 @@ var attack_cd := 0.0
 var regen_wait := 0.0
 var flash := 0.0
 var facing := 1.0
+var assisting := false      # útočí na nepřítele, kterého drží jiný voják
 
 
 func setup(g, b, i: int) -> void:
@@ -46,8 +47,21 @@ func update(dt: float) -> void:
 			regen_wait = 0.0
 			visible = true
 		return
-	if target != null and (not is_instance_valid(target) or target.dead or target.blocker != self):
+	if target != null and (not is_instance_valid(target) or target.dead):
 		target = null
+		assisting = false
+	if target != null and not assisting and target.blocker != self:
+		target = null
+	if target != null and assisting:
+		# Pomocník: když se objeví volný nepřítel, zadrží ho; když držitel padne, převezme cíl.
+		var free = _find_free()
+		if free != null:
+			_take(free)
+		elif target.blocker == null or not is_instance_valid(target.blocker) or not target.blocker.alive:
+			_take(target)
+		elif target.position.distance_to(barracks.rally) > game.soldier_engage_radius * 1.5:
+			target = null
+			assisting = false
 	if target == null:
 		_acquire()
 	var spd := float(c["soldier_speed"])
@@ -77,7 +91,7 @@ func update(dt: float) -> void:
 	queue_redraw()
 
 
-func _acquire() -> void:
+func _find_free():
 	var best = null
 	var best_p := -INF
 	var r: float = game.soldier_engage_radius
@@ -91,11 +105,40 @@ func _acquire() -> void:
 		if e.progress > best_p:
 			best_p = e.progress
 			best = e
+	return best
+
+
+func _take(e) -> void:
+	if target != null and target != e:
+		release_target()
+	target = e
+	assisting = false
+	e.blocker = self
+	attack_cd = minf(attack_cd, 0.0)
+	barracks.used = true   # blokování se počítá jako použití
+
+
+func _acquire() -> void:
+	var free = _find_free()
+	if free != null:
+		_take(free)
+		return
+	# Žádný volný nepřítel: pomoz kamarádovi ze stejných kasáren (nepřítele drží dál on).
+	var best = null
+	var best_d := INF
+	for s in barracks.soldiers:
+		if s == self or not s.alive or s.target == null or s.assisting:
+			continue
+		if not is_instance_valid(s.target) or s.target.dead:
+			continue
+		var d: float = s.target.position.distance_to(position)
+		if d < best_d:
+			best_d = d
+			best = s.target
 	if best != null:
 		target = best
-		best.blocker = self
+		assisting = true
 		attack_cd = 0.0
-		barracks.used = true   # blokování se počítá jako použití
 
 
 func take_damage(amount: float) -> void:
@@ -116,6 +159,7 @@ func die() -> void:
 
 
 func release_target() -> void:
+	assisting = false
 	if target != null and is_instance_valid(target) and target.blocker == self:
 		target.blocker = null
 	target = null
@@ -123,7 +167,7 @@ func release_target() -> void:
 
 func _draw() -> void:
 	var t: Texture2D = Cfg.tex("res://assets/sprites/vojak.png")
-	var h := 34.0
+	var h := 32.0
 	if t != null:
 		var w := h * t.get_width() / t.get_height()
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(facing, 1.0))
