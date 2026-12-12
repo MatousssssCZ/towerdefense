@@ -108,6 +108,14 @@ func pos_at(d: float) -> Vector2:
 	return path_pts[path_pts.size() - 1]
 
 
+## Kolmice na cestu (vyhlazená přes ±10 px, aby v zatáčkách neskákala).
+func normal_at(d: float) -> Vector2:
+	var dir := pos_at(d + 10.0) - pos_at(d - 10.0)
+	if dir.length() < 0.001:
+		return Vector2.ZERO
+	return dir.normalized().orthogonal()
+
+
 func closest_on_path(p: Vector2) -> Vector2:
 	var best := path_pts[0]
 	var bd := INF
@@ -203,15 +211,29 @@ func start_wave() -> bool:
 	var w: Array = B["waves"][wave_index]
 	wave_index += 1
 	spawn_events = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1000 + wave_index   # stejná vlna = stejné rozestavění (opakovatelné testy)
 	var t := 0.0
 	for gi in w.size():
 		var g: Array = w[gi]
 		if gi > 0:
 			t += float(B["group_gap"])
-		for k in int(g[0]):
+		var n := int(g[0])
+		var iv := float(g[2])
+		# Hlouček: pack nepřátel vyběhne naráz vedle sebe, další hlouček po iv × pack.
+		var pack := maxi(1, int(g[3]) if g.size() > 3 else int(B["tuning"].get("pack_size", 1)))
+		var k := 0
+		while k < n:
 			if k > 0:
-				t += float(g[2])
-			spawn_events.append([t, String(g[1])])
+				t += iv * pack
+			var m := mini(pack, n - k)
+			for j in m:
+				var slot := 0.0 if m == 1 else lerpf(-1.0, 1.0, float(j) / float(m - 1))
+				if m == 1:
+					slot = rng.randf_range(-0.6, 0.6)
+				var lane := clampf(slot + rng.randf_range(-0.2, 0.2), -1.0, 1.0)
+				spawn_events.append([t, String(g[1]), lane, rng.randf_range(0.0, 14.0)])
+			k += m
 	wave_active = true
 	wave_time = 0.0
 	fire_strike_ready = true   # jednou za vlnu, nehromadí se
@@ -238,7 +260,7 @@ func tick(dt: float) -> void:
 		stats["waves"][stats["waves"].size() - 1]["time"] += dt
 		while spawn_events.size() > 0 and spawn_events[0][0] <= wave_time:
 			var ev: Array = spawn_events.pop_front()
-			_spawn(ev[1])
+			_spawn(ev[1], ev[2], ev[3])
 	for b in buildings.values():
 		b.update(dt)
 	for e in enemies.duplicate():
@@ -252,9 +274,14 @@ func tick(dt: float) -> void:
 		_wave_done()
 
 
-func _spawn(id: String) -> void:
+## lane: -1..1 = posun napříč cestou; behind: o kolik px začne za startem (rozházení hloučku).
+func _spawn(id: String, lane := 0.0, behind := 0.0) -> void:
 	var e = Enemy.new()
 	e.setup(self, id, diff_cfg())
+	var half := path_width / 2.0 * float(B["tuning"].get("lane_spread", 0.75))
+	e.lane = lane * maxf(0.0, half - e.radius * 0.3)
+	e.progress = -behind
+	e.position = pos_at(0.0) + normal_at(0.0) * e.lane
 	world.add_child(e)
 	enemies.append(e)
 

@@ -43,9 +43,9 @@ func _process(_d: float) -> bool:
 		18:
 			_shot("3_menu_stavby")
 			game.select_site(-1)
-			game.wave_index = 4
+			game.wave_index = 3
 			game.start_wave()
-			for i in 900:
+			for i in 1500:
 				game.tick(1.0 / 60.0)
 		22:
 			game.select_site(5)

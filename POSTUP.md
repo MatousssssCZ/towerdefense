@@ -67,6 +67,7 @@ V úvodní nabídce (výběr obtížnosti) klikni na **Editor mapy**.
 - Ohnivý úder je k dispozici od spuštění vlny do jejího konce. Nepoužitý propadne.
 - Vlajka kasáren kliknutá mimo dosah se posune na okraj dosahu. Po přesunu vojáci pustí své cíle a jdou k vlajce.
 - Voják zadrží nepřítele do 60 px od vlajky. Nepřítel se zastaví, jakmile ho voják „zabere“.
+- **Hloučky.** Nepřátelé ze skupiny vybíhají po třech naráz a běží vedle sebe v šířce cesty. Další hlouček vyrazí po intervalu × 3, takže počty i délka vlny zůstávají jako v zadání. Velikost hloučku je `tuning.pack_size` v `data/balance.json` (1 = po jednom jako dřív). Jednotlivá skupina ve vlně může mít jako 4. číslo vlastní velikost hloučku, např. `[12, "ork", 2.5, 4]`. Šířku rozestupu určuje `tuning.lane_spread`.
 - **Vojáci si pomáhají.** Voják bez vlastního nepřítele se přidá k souboji kamaráda ze stejných kasáren, ale nepřítele dál drží jen jeden. Bez toho voják (50 HP, 4 poškození/s) prohrál souboj jeden na jednoho s orkem (45 HP, 5 poškození/s) a kasárna nikoho nezastavila. Pravidlo „každý zadrží jednoho“ platí dál.
 - Cíl „nejsilnější“ = nejvyšší max. HP (návrh ze zadání).
 - Doplňková čísla mimo zadání jsou v `data/balance.json` → `tuning`.
@@ -74,16 +75,16 @@ V úvodní nabídce (výběr obtížnosti) klikni na **Editor mapy**.
 ## Ověření (provedeno v cloudu, Godot 4.7.2)
 
 - Import a spuštění bez chyb.
-- **57 kontrol pravidel** podle TEST.md (`tools/rules_test.gd`): všechny OK.
+- **59 kontrol pravidel** podle TEST.md (`tools/rules_test.gd`): všechny OK.
 - **14 kontrol editoru mapy** (`tools/editor_test.gd`): přesun, přidání a mazání, uložení a načtení ve hře, obnova výchozí mapy. Všechny OK.
 - **Bot** (`tools/autoplay.gd`) odehrál 8 vln, 4 sestavy × 3 obtížnosti. Účet zlata sedí ve všech hrách. Bez obrany hráč prohraje ve vlně 2.
 
 | Sestava | Lehká | Normální | Těžká |
 |---|---|---|---|
-| střelci | výhra, 20 životů, 6:26 | výhra, 20, 6:52 | výhra, 20, 7:48 |
-| kasárna + magie | výhra, 20, 8:46 | výhra, 13, 9:48 | **prohra ve vlně 2** |
-| kasárna + dílna | výhra, 20, 8:41 | výhra, 20, 9:48 | **prohra ve vlně 2** |
-| mix | výhra, 20, 7:47 | výhra, 20, 8:56 | výhra, 20, 9:42 |
+| střelci | výhra, 20 životů, 6:17 | výhra, 20, 6:45 | výhra, 20, 7:44 |
+| kasárna + magie | výhra, 19, 8:37 | výhra, 14, 9:37 | výhra, 12, 10:50 |
+| kasárna + dílna | výhra, 20, 8:13 | výhra, 20, 9:27 | výhra, 20, 11:23 |
+| mix | výhra, 20, 6:53 | výhra, 20, 7:31 | výhra, 20, 8:12 |
 
 Bot staví na místa seřazená podle toho, kolik cesty pokrývají, a postupně zaplní všech 18.
 
@@ -93,7 +94,6 @@ Bot staví na místa seřazená podle toho, kolik cesty pokrývají, a postupně
 
 - S 18 místy se zlato utratí skoro celé. Zbude 0–220 zl před vlnou a na konci 150–600 zl.
 - Cesta je kratší a klikatá, takže věž pokryje víc úseků. **Samí střelci vyhrají všechno bez ztráty života** a boj trvá jen 6,5–8 minut. Zadání chce 10–15 minut.
-- Na Těžké prohraje, kdo začne samotnými kasárnami: vojáci orky zdrží, ale zabíjejí je pomalu.
 - Hra je celkově spíš lehká. Do M2 navrhuju ubrat míst nebo zvýšit počty nepřátel. Rozhodnutí je na tobě, až si to zahraješ.
 - **Rukou to zatím nikdo nehrál.** Zahraj si a napiš, jak ti sedí ceny, tempo a obtížnost.
 

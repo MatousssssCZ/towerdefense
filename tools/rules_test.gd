@@ -134,8 +134,15 @@ func _run() -> void:
 	game.wave_index = 1
 	game.start_wave()
 	var ev: Array = game.spawn_events
-	var gap_ok: bool = ev.size() == 20 and is_equal_approx(ev[6][0] - ev[5][0], 4.0) and is_equal_approx(ev[1][0] - ev[0][0], 2.0)
-	check(gap_ok, "vlna 2: 6 + 14 orků, interval 2 s, mezi skupinami 4 s")
+	var pk := int(B["tuning"]["pack_size"])
+	var gap_ok: bool = ev.size() == 20 and is_equal_approx(ev[pk][0] - ev[0][0], 2.0 * pk) and is_equal_approx(ev[1][0], ev[0][0])
+	check(gap_ok, "vlna 2: 6 + 14 orků, hloučky po %d naráz, mezi hloučky 2 s × %d" % [pk, pk])
+	var last_g1: float = ev[5][0]
+	check(is_equal_approx(ev[6][0] - last_g1, 4.0), "mezi skupinami 4 s")
+	var lanes := {}
+	for i in pk:
+		lanes[snappedf(ev[i][2], 0.01)] = true
+	check(lanes.size() == pk, "nepřátelé v hloučku běží vedle sebe (různé pruhy)")
 	fresh()
 	game.wave_index = 2
 	game.start_wave()

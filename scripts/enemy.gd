@@ -25,6 +25,7 @@ var flash := 0.0
 var dead := false
 var radius := 10.0
 var facing := 1.0
+var lane := 0.0          # posun napříč cestou v px (hlouček vedle sebe)
 
 
 func setup(g, id: String, diff: Dictionary) -> void:
@@ -62,7 +63,7 @@ func update(dt: float) -> void:
 		return
 	attack_cd = attack_interval * 0.5
 	progress += speed * dt
-	var np: Vector2 = game.pos_at(progress)
+	var np: Vector2 = game.pos_at(progress) + game.normal_at(progress) * lane
 	if absf(np.x - position.x) > 0.01:
 		facing = signf(np.x - position.x)
 	position = np

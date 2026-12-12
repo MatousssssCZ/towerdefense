@@ -202,13 +202,15 @@
   ],
   "group_gap": 4,
   "tuning": {
-    "note": "Doplňková čísla mimo zadání (zvolená v M1, lze měnit).",
+    "note": "Doplňková čísla mimo zadání (zvolená v M1, lze měnit). pack_size = kolik nepřátel ze skupiny vyběhne naráz vedle sebe (interval mezi hloučky = interval × pack_size, takže délka i počet skupiny zůstávají). Skupina ve vlně může mít 4. číslo = vlastní velikost hloučku. lane_spread = jak široko v cestě běží (0–1).",
     "arrow_speed": 560,
     "bolt_speed": 380,
     "bomb_flight": 0.85,
     "bomb_arc": 42,
     "soldier_engage_radius": 60,
     "contact_distance": 20,
-    "fire_strike_path_tolerance": 40
+    "fire_strike_path_tolerance": 40,
+    "pack_size": 3,
+    "lane_spread": 0.75
   }
 }
