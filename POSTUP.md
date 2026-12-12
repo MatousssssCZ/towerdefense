@@ -68,6 +68,7 @@ V úvodní nabídce (výběr obtížnosti) klikni na **Editor mapy**.
 - Vlajka kasáren kliknutá mimo dosah se posune na okraj dosahu. Po přesunu vojáci pustí své cíle a jdou k vlajce.
 - Voják zadrží nepřítele do 60 px od vlajky. Nepřítel se zastaví, jakmile ho voják „zabere“.
 - **Hloučky.** Nepřátelé ze skupiny vybíhají po třech naráz a běží vedle sebe v šířce cesty. Další hlouček vyrazí po intervalu × 3, takže počty i délka vlny zůstávají jako v zadání. Velikost hloučku je `tuning.pack_size` v `data/balance.json` (1 = po jednom jako dřív). Jednotlivá skupina ve vlně může mít jako 4. číslo vlastní velikost hloučku, např. `[12, "ork", 2.5, 4]`. Šířku rozestupu určuje `tuning.lane_spread`.
+- **Dosah kasáren je 150 místo 100 ze zadání** (zvětšeno o 50 % na tvůj pokyn). Je to `rally_range` v `data/balance.json`.
 - **Vojáci si pomáhají.** Voják bez vlastního nepřítele se přidá k souboji kamaráda ze stejných kasáren, ale nepřítele dál drží jen jeden. Bez toho voják (50 HP, 4 poškození/s) prohrál souboj jeden na jednoho s orkem (45 HP, 5 poškození/s) a kasárna nikoho nezastavila. Pravidlo „každý zadrží jednoho“ platí dál.
 - Cíl „nejsilnější“ = nejvyšší max. HP (návrh ze zadání).
 - Doplňková čísla mimo zadání jsou v `data/balance.json` → `tuning`.
