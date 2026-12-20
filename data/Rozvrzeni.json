@@ -1,0 +1,109 @@
+{
+  "canvas": [
+    1920,
+    1080
+  ],
+  "origin": "top_left",
+  "anchor": "ground_center",
+  "road_width": 88,
+  "road_center": [
+    [
+      -60,
+      345
+    ],
+    [
+      290,
+      392
+    ],
+    [
+      490,
+      510
+    ],
+    [
+      740,
+      510
+    ],
+    [
+      930,
+      260
+    ],
+    [
+      1320,
+      260
+    ],
+    [
+      1550,
+      485
+    ],
+    [
+      1470,
+      755
+    ],
+    [
+      1080,
+      755
+    ],
+    [
+      1010,
+      884
+    ],
+    [
+      1980,
+      884
+    ]
+  ],
+  "slots": [
+    {
+      "id": "01",
+      "x": 280,
+      "y": 284,
+      "initial": "empty",
+      "preview": "archer"
+    },
+    {
+      "id": "02",
+      "x": 560,
+      "y": 750,
+      "initial": "empty",
+      "preview": "barracks"
+    },
+    {
+      "id": "03",
+      "x": 630,
+      "y": 398,
+      "initial": "empty",
+      "preview": "empty"
+    },
+    {
+      "id": "04",
+      "x": 1120,
+      "y": 500,
+      "initial": "empty",
+      "preview": "mage"
+    },
+    {
+      "id": "05",
+      "x": 1330,
+      "y": 635,
+      "initial": "empty",
+      "preview": "catapult"
+    },
+    {
+      "id": "06",
+      "x": 1700,
+      "y": 760,
+      "initial": "empty",
+      "preview": "empty"
+    }
+  ],
+  "hud_reserved_y": [
+    [
+      0,
+      102
+    ],
+    [
+      948,
+      1080
+    ]
+  ]
+}

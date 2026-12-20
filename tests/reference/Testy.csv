@@ -1,0 +1,20 @@
+﻿Test;Scénář;Varianta;Verze;Stav;Skutečnost;Chyba
+T01;Nová hra;normální;;neprovedeno;;
+T02;Transakce;normální;;neprovedeno;;
+T03;Zbroj;normální;;neprovedeno;;
+T04;Blokování;normální;;neprovedeno;;
+T05;Čas;normální;;neprovedeno;;
+T06;Konec;normální;;neprovedeno;;
+T07;Zobrazení;720p;;neprovedeno;;
+T07;Zobrazení;1080p;;neprovedeno;;
+T08;Opakování;snadná;;neprovedeno;;
+T08;Opakování;normální;;neprovedeno;;
+T08;Opakování;těžká;;neprovedeno;;
+T09;Bez obrany;viz Doplnky.md;;neprovedeno;;
+T10;Souběhy;viz Doplnky.md;;neprovedeno;;
+T11;Střely;viz Doplnky.md;;neprovedeno;;
+T12;Profily;viz Doplnky.md;;neprovedeno;;
+T13;Determinismus;viz Doplnky.md;;neprovedeno;;
+T14;Odmítnuté příkazy;viz Doplnky.md;;neprovedeno;;
+T15;Grafika;viz Doplnky.md;;neprovedeno;;
+T16;Dávka;viz Doplnky.md;;neprovedeno;;

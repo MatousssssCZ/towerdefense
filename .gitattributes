@@ -1,0 +1,5 @@
+data/*.json -text
+tests/reference/* -text
+predani/** -text
+*.gd text eol=lf
+*.md text eol=lf

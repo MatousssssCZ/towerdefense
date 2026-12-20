@@ -1,0 +1,7 @@
+Rozbal celý ZIP do vlastní složky. Spusť Claude Code v této složce. Pokud už máš herní repozitář, dej rozbalené předání do jeho podsložky a Claude Code spusť v kořeni repozitáře. V tom případě v první větě zprávy upřesni cestu k zadání.
+
+ZKOPÍRUJ DO CLAUDE CODE
+
+Přečti CLAUDE.md a celé Bramblewatch_zadani_pro_Claude.md včetně příloh. Začni rovnou implementovat první hratelnou verzi Bramblewatch v Godotu 4.8. Postupuj přes M1 až M5, průběžně spouštěj testy a opravuj chyby. Na grafiku nečekej, použij vyměnitelné animované náhrady. Podklady pro grafiku a výsledky pro ChatGPT předej podle zadání. Neměň balanc, aby vyšly testy. Jsem neprogramátor, závěrečný návod napiš česky a uveď přesně, co mám otevřít.
+
+Po dokončení přilož ChatGPT archiv Bramblewatch_mereni_<build>.zip, snímky mapy a seznam chybějících grafických ID. Archiv je zadání pro programátora, nyní se ještě neimportuje jako hra do Godotu.

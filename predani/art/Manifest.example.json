@@ -1,0 +1,39 @@
+{
+  "bw_archer_t1": {
+    "frames": [
+      "res://art/towers/bw_archer_t1.png"
+    ],
+    "canvas": [
+      192,
+      192
+    ],
+    "anchor": [
+      96,
+      168
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_guard_walk": {
+    "frames": [
+      "res://art/units/bw_guard_walk_01.png",
+      "res://art/units/bw_guard_walk_02.png",
+      "res://art/units/bw_guard_walk_03.png",
+      "res://art/units/bw_guard_walk_04.png",
+      "res://art/units/bw_guard_walk_05.png",
+      "res://art/units/bw_guard_walk_06.png",
+      "res://art/units/bw_guard_walk_07.png",
+      "res://art/units/bw_guard_walk_08.png"
+    ],
+    "canvas": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "fps": 12,
+    "loop": true
+  }
+}

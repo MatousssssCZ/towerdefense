@@ -1,0 +1,274 @@
+{
+  "gold": 300,
+  "lives": 20,
+  "sell": 0.7,
+  "difficulty_hp": {
+    "easy": 0.8,
+    "normal": 1,
+    "hard": 1.25
+  },
+  "towers": {
+    "archer": {
+      "cost": [
+        70,
+        90,
+        135
+      ],
+      "damage": [
+        12,
+        21,
+        34
+      ],
+      "interval": 0.65,
+      "range_px": 285,
+      "projectile_px_s": 640
+    },
+    "mage": {
+      "cost": [
+        100,
+        125,
+        170
+      ],
+      "damage": [
+        43,
+        76,
+        122
+      ],
+      "interval": 1.45,
+      "range_px": 285,
+      "projectile_px_s": 480
+    },
+    "catapult": {
+      "cost": [
+        120,
+        150,
+        200
+      ],
+      "damage": [
+        38,
+        68,
+        108
+      ],
+      "interval": 2.4,
+      "range_px": 310,
+      "blast_px": 85,
+      "flight_s": 0.55
+    },
+    "barracks": {
+      "cost": [
+        80,
+        100,
+        150
+      ],
+      "damage": [
+        5,
+        9,
+        15
+      ],
+      "interval": 1.2,
+      "range_px": 300,
+      "guards": 3,
+      "hp": [
+        80,
+        120,
+        175
+      ],
+      "respawn_s": 8,
+      "walk_px_s": 160,
+      "block_px": 42
+    }
+  },
+  "enemies": {
+    "bandit": {
+      "hp": 100,
+      "speed": 78,
+      "armor": 0,
+      "damage": 9,
+      "interval": 1.2,
+      "gold": 7,
+      "leak": 1
+    },
+    "wolf": {
+      "hp": 65,
+      "speed": 138,
+      "armor": 0,
+      "damage": 7,
+      "interval": 0.85,
+      "gold": 6,
+      "leak": 1
+    },
+    "armored": {
+      "hp": 260,
+      "speed": 55,
+      "armor": 0.55,
+      "damage": 20,
+      "interval": 1.5,
+      "gold": 15,
+      "leak": 2
+    }
+  },
+  "waves": [
+    [
+      {
+        "start": 0,
+        "count": 6,
+        "enemy": "bandit",
+        "gap": 1.8
+      }
+    ],
+    [
+      {
+        "start": 0,
+        "count": 5,
+        "enemy": "bandit",
+        "gap": 1.4
+      },
+      {
+        "start": 5,
+        "count": 4,
+        "enemy": "wolf",
+        "gap": 1
+      }
+    ],
+    [
+      {
+        "start": 0,
+        "count": 8,
+        "enemy": "bandit",
+        "gap": 0.95
+      },
+      {
+        "start": 9,
+        "count": 5,
+        "enemy": "wolf",
+        "gap": 0.8
+      }
+    ],
+    [
+      {
+        "start": 0,
+        "count": 2,
+        "enemy": "armored",
+        "gap": 4
+      },
+      {
+        "start": 2,
+        "count": 8,
+        "enemy": "bandit",
+        "gap": 1
+      }
+    ],
+    [
+      {
+        "start": 0,
+        "count": 10,
+        "enemy": "wolf",
+        "gap": 0.7
+      },
+      {
+        "start": 7,
+        "count": 8,
+        "enemy": "bandit",
+        "gap": 0.8
+      }
+    ],
+    [
+      {
+        "start": 0,
+        "count": 15,
+        "enemy": "bandit",
+        "gap": 0.6
+      },
+      {
+        "start": 4,
+        "count": 4,
+        "enemy": "armored",
+        "gap": 2
+      }
+    ],
+    [
+      {
+        "start": 0,
+        "count": 5,
+        "enemy": "armored",
+        "gap": 2
+      },
+      {
+        "start": 4,
+        "count": 9,
+        "enemy": "wolf",
+        "gap": 0.8
+      },
+      {
+        "start": 9,
+        "count": 8,
+        "enemy": "bandit",
+        "gap": 0.7
+      }
+    ],
+    [
+      {
+        "start": 0,
+        "count": 14,
+        "enemy": "bandit",
+        "gap": 0.55
+      },
+      {
+        "start": 3,
+        "count": 6,
+        "enemy": "armored",
+        "gap": 1.8
+      },
+      {
+        "start": 11,
+        "count": 9,
+        "enemy": "wolf",
+        "gap": 0.7
+      }
+    ],
+    [
+      {
+        "start": 0,
+        "count": 8,
+        "enemy": "armored",
+        "gap": 1.4
+      },
+      {
+        "start": 3,
+        "count": 14,
+        "enemy": "wolf",
+        "gap": 0.55
+      },
+      {
+        "start": 15,
+        "count": 12,
+        "enemy": "bandit",
+        "gap": 0.65
+      }
+    ],
+    [
+      {
+        "start": 0,
+        "count": 10,
+        "enemy": "armored",
+        "gap": 1.5
+      },
+      {
+        "start": 2,
+        "count": 20,
+        "enemy": "bandit",
+        "gap": 0.45
+      },
+      {
+        "start": 12,
+        "count": 18,
+        "enemy": "wolf",
+        "gap": 0.5
+      }
+    ]
+  ],
+  "checks": {
+    "total": 208,
+    "rewards": 1667
+  }
+}
