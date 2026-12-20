@@ -52,6 +52,25 @@ func _ready() -> void:
 		return
 	_build_menu()
 	show_menu()
+	if OS.get_cmdline_user_args().has("--selftest"):
+		_selftest.call_deferred()
+
+
+## Kontrola sestavení: data, otisk a jedna celá partie bez obrazu. Volání:
+## Bramblewatch.exe --headless -- --selftest
+func _selftest() -> void:
+	const Strategy = preload("res://scripts/measure/strategy.gd")
+	var b = data.create_battle("normal", "proposed")
+	var st = Strategy.new()
+	st.setup(["MCBMAA", "321456321456321456", true])
+	while b.phase == "prep":
+		st.prepare(b)
+		b.start_wave()
+		while b.phase == "wave":
+			b.step()
+	print("SELFTEST data=%s otisk=%s profil=%s vysledek=%s vlna=%d zivoty=%d zlato=%d" % [
+		data.errors.is_empty(), data.fingerprint().left(12), b.actual_profile, b.phase, b.wave, b.lives, b.gold])
+	get_tree().quit(0 if b.phase == "won" or b.phase == "lost" else 1)
 
 
 func _show_data_error() -> void:

@@ -430,13 +430,10 @@ static func apple_tree(ci: CanvasItem, foot: Vector2, t: float) -> void:
 static func wheat(ci: CanvasItem, rect_area: Rect2, t: float) -> void:
 	var edge := PackedVector2Array()
 	var r := rect_area
-	for i in 13:
-		var y := r.position.y + r.size.y * i / 12.0
-		edge.append(Vector2(r.position.x + sin(i * 1.7) * 14.0 + 10.0, y))
-	for i in 13:
-		var x := r.position.x + r.size.x * (12 - i) / 12.0
-		edge.append(Vector2(x, r.end.y + sin(i * 2.3) * 12.0 - 8.0))
-	edge.reverse()
+	for i in 13:   # levý okraj shora dolů
+		edge.append(Vector2(r.position.x + 10.0 + sin(i * 1.7) * 12.0, r.position.y + r.size.y * i / 12.0))
+	for i in range(1, 13):   # spodní okraj zleva doprava
+		edge.append(Vector2(r.position.x + r.size.x * i / 12.0, r.end.y - 8.0 + sin(i * 2.3) * 10.0))
 	edge.append(Vector2(r.end.x, r.position.y))
 	ci.draw_colored_polygon(edge, MED.darkened(0.08))
 	var rng := RandomNumberGenerator.new()

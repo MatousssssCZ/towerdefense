@@ -1,0 +1,9 @@
+parcela 01: okno (186,189) → vybráno ano
+parcela 02: okno (373,500) → vybráno ano
+parcela 03: okno (420,265) → vybráno ano
+parcela 04: okno (746,333) → vybráno ano
+parcela 05: okno (886,423) → vybráno ano
+parcela 06: okno (1133,506) → vybráno ano
+klik do dolního panelu: mapa nereagovala = ano
+přepnutí priority kliknutím: ano
+okno 1280x720, výsledek 6/6

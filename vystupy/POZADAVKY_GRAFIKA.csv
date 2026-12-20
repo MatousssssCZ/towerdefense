@@ -1,0 +1,52 @@
+Priorita;ID;Druh;Plátno;Kotva X;Kotva Y;Snímky;FPS;Smyčka;Směr;Stav
+P1;bw_archer_t1;budova archer stupeň 1;192x192;96;168;1;-;ne;čelem k hráči;chybí
+P1;bw_bandit_idle;jednotka bandit – idle;96x96;48;76;4;12;ano;profil, pohyb doprava (zrcadlí se);chybí
+P1;bw_ground_test;pozadí – zkouška země;1920x1080;0;0;1;-;ne;pohled shora, bez horizontu;chybí
+P1;bw_guard_idle;jednotka guard – idle;96x96;48;76;4;12;ano;profil, pohyb doprava (zrcadlí se);chybí
+P1;bw_road_test;pozadí – zkouška cesty (průhledné okolí);1920x1080;0;0;1;-;ne;pohled shora, bez horizontu;chybí
+P2;bw_apple_tree;dekorace – jabloň (levý dolní roh);384x384;192;360;1;-;ne;čelem;chybí
+P2;bw_arrow;šíp (střela);48x16;24;8;1;-;ne;hrot doprava, otáčí se;chybí
+P2;bw_barracks_t1;budova barracks stupeň 1;192x192;96;168;1;-;ne;čelem k hráči;chybí
+P2;bw_catapult_t1;budova catapult stupeň 1;192x192;96;168;1;-;ne;čelem k hráči;chybí
+P2;bw_empty_slot;volná parcela – udusaná hlína s kolíky;192x192;96;168;1;-;ne;pohled shora;chybí
+P2;bw_ground;pozadí – terén bez cesty;1920x1080;0;0;1;-;ne;pohled shora, bez horizontu;chybí
+P2;bw_hud;rám UI: horní pás 102 px a dolní 132 px;1920x1080;0;0;1;-;ne;-;chybí
+P2;bw_mage_t1;budova mage stupeň 1;192x192;96;168;1;-;ne;čelem k hráči;chybí
+P2;bw_magic_hit;efekt zásahu magií;96x96;48;60;6;12;ne;-;chybí
+P2;bw_road;vrstva cesty 88 px podle Rozvrzeni.json;1920x1080;0;0;1;-;ne;pohled shora, bez horizontu;chybí
+P2;bw_scarecrow;dekorace – strašák v obilí, pohyblivý prvek;192x192;96;176;4;12;ano;čelem;chybí
+P2;bw_shadow;kontaktní stín (měkký ovál);64x24;32;12;1;-;ne;-;chybí
+P2;bw_stone;kámen katapultu (střela);32x32;16;16;1;-;ne;-;chybí
+P3;bw_archer_release;střelec na věži – vypuštění šípu;192x192;96;168;6;12;ne;čelem, šíp vlevo/vpravo;chybí
+P3;bw_archer_t2;budova archer stupeň 2;192x192;96;168;1;-;ne;čelem k hráči;chybí
+P3;bw_archer_t3;budova archer stupeň 3;192x192;96;168;1;-;ne;čelem k hráči;chybí
+P3;bw_armored_attack;jednotka armored – attack;96x96;48;76;6;12;ne;profil, pohyb doprava (zrcadlí se);chybí
+P3;bw_armored_fall;jednotka armored – fall;96x96;48;76;6;12;ne;profil, pohyb doprava (zrcadlí se);chybí
+P3;bw_armored_hit;jednotka armored – hit;96x96;48;76;2;12;ne;profil, pohyb doprava (zrcadlí se);chybí
+P3;bw_armored_idle;jednotka armored – idle;96x96;48;76;4;12;ano;profil, pohyb doprava (zrcadlí se);chybí
+P3;bw_armored_walk;jednotka armored – walk;96x96;48;76;8;12;ano;profil, pohyb doprava (zrcadlí se);chybí
+P3;bw_bandit_attack;jednotka bandit – attack;96x96;48;76;6;12;ne;profil, pohyb doprava (zrcadlí se);chybí
+P3;bw_bandit_fall;jednotka bandit – fall;96x96;48;76;6;12;ne;profil, pohyb doprava (zrcadlí se);chybí
+P3;bw_bandit_hit;jednotka bandit – hit;96x96;48;76;2;12;ne;profil, pohyb doprava (zrcadlí se);chybí
+P3;bw_bandit_walk;jednotka bandit – walk;96x96;48;76;8;12;ano;profil, pohyb doprava (zrcadlí se);chybí
+P3;bw_barracks_doors;kasárna – otevření dveří;192x192;96;168;4;12;ne;čelem;chybí
+P3;bw_barracks_t2;budova barracks stupeň 2;192x192;96;168;1;-;ne;čelem k hráči;chybí
+P3;bw_barracks_t3;budova barracks stupeň 3;192x192;96;168;1;-;ne;čelem k hráči;chybí
+P3;bw_catapult_release;katapult – švih ramene;192x192;96;168;6;12;ne;čelem;chybí
+P3;bw_catapult_t2;budova catapult stupeň 2;192x192;96;168;1;-;ne;čelem k hráči;chybí
+P3;bw_catapult_t3;budova catapult stupeň 3;192x192;96;168;1;-;ne;čelem k hráči;chybí
+P3;bw_flag_loop;modrý prapor na budovách;64x64;8;60;8;12;ano;vlaje doprava;chybí
+P3;bw_guard_attack;jednotka guard – attack;96x96;48;76;6;12;ne;profil, pohyb doprava (zrcadlí se);chybí
+P3;bw_guard_fall;jednotka guard – fall;96x96;48;76;6;12;ne;profil, pohyb doprava (zrcadlí se);chybí
+P3;bw_guard_hit;jednotka guard – hit;96x96;48;76;2;12;ne;profil, pohyb doprava (zrcadlí se);chybí
+P3;bw_guard_walk;jednotka guard – walk;96x96;48;76;8;12;ano;profil, pohyb doprava (zrcadlí se);chybí
+P3;bw_impact;dopad kamene (plošný zásah 85 px);192x128;96;88;6;12;ne;-;chybí
+P3;bw_mage_projectile;magická střela;32x32;16;16;4;12;ano;-;chybí
+P3;bw_mage_release;mág ve věži – seslání;192x192;96;168;6;12;ne;čelem;chybí
+P3;bw_mage_t2;budova mage stupeň 2;192x192;96;168;1;-;ne;čelem k hráči;chybí
+P3;bw_mage_t3;budova mage stupeň 3;192x192;96;168;1;-;ne;čelem k hráči;chybí
+P3;bw_wolf_attack;jednotka wolf – attack;96x96;48;76;6;12;ne;profil, pohyb doprava (zrcadlí se);chybí
+P3;bw_wolf_fall;jednotka wolf – fall;96x96;48;76;6;12;ne;profil, pohyb doprava (zrcadlí se);chybí
+P3;bw_wolf_hit;jednotka wolf – hit;96x96;48;76;2;12;ne;profil, pohyb doprava (zrcadlí se);chybí
+P3;bw_wolf_idle;jednotka wolf – idle;96x96;48;76;4;12;ano;profil, pohyb doprava (zrcadlí se);chybí
+P3;bw_wolf_walk;jednotka wolf – walk;96x96;48;76;8;12;ano;profil, pohyb doprava (zrcadlí se);chybí
