@@ -49,7 +49,7 @@ Interpretace a návrhy balancu patří ChatGPT. Ceny, statistiky, vlny ani zdroj
 - **Pauza** je příkaz bitvy (zapisuje se). **Rychlost** je jen zobrazení a nezapisuje se. Restart se do záznamu partie zapíše jako `restart` a partie dostane výsledek `abandoned`.
 - **Zobrazení:** nepřátelé jdou přesně po ose, bez bočních pruhů. Krok animace chůze se odvozuje z ujeté vzdálenosti, aby postavy neklouzaly. Snímek útoku se odvozuje z času úderu v simulaci.
 - **Lidské partie** se exportují z vývojářského menu jako `Bramblewatch_mereni_0.1.0-b1-hra.zip` (strategy_id = human).
-- **Původní prototyp** „Pohraniční vesnice“ je ve `stary_prototyp/` (Godot ho ignoruje) a v gitové značce `pohranicni-vesnice-m1` na commitu 155a038.
+- **Původní prototyp** „Pohraniční vesnice“ je ve `stary_prototyp/` (Godot ho ignoruje) a v historii gitu jako commit 155a038 (značku se na GitHub nahrát nepodařilo, server ji odmítl).
 
 ## Chyby nalezené a opravené během práce
 

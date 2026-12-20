@@ -65,7 +65,7 @@ Postup je popsaný v `art/README.md`. Zkráceně: PNG soubory se uloží do slo�
 
 ## Kde je původní prototyp „Pohraniční vesnice“
 
-Nic se nesmazalo. Celý starý projekt, včetně tvé grafiky a editoru mapy, je ve složce `stary_prototyp/`. V historii gitu je také značka `pohranicni-vesnice-m1`.
+Nic se nesmazalo. Celý starý projekt, včetně tvé grafiky a editoru mapy, je ve složce `stary_prototyp/`. V historii na GitHubu je také uložený jako commit `155a038`.
 
 ## Pro pokročilé: měření znovu na vlastním počítači
 
