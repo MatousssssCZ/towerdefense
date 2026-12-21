@@ -1,1 +1,1536 @@
-{}
+{
+  "bw_ground": {
+    "frames": [
+      "res://art/env/bw_ground.png"
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_archer_t1": {
+    "frames": [
+      "res://art/towers/bw_archer_t1.png"
+    ],
+    "canvas": [
+      192,
+      192
+    ],
+    "anchor": [
+      96,
+      168
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_archer_t2": {
+    "frames": [
+      "res://art/towers/bw_archer_t2.png"
+    ],
+    "canvas": [
+      192,
+      192
+    ],
+    "anchor": [
+      96,
+      168
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_archer_t3": {
+    "frames": [
+      "res://art/towers/bw_archer_t3.png"
+    ],
+    "canvas": [
+      192,
+      192
+    ],
+    "anchor": [
+      96,
+      168
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_barracks_t1": {
+    "frames": [
+      "res://art/towers/bw_barracks_t1.png"
+    ],
+    "canvas": [
+      192,
+      192
+    ],
+    "anchor": [
+      96,
+      168
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_barracks_t2": {
+    "frames": [
+      "res://art/towers/bw_barracks_t2.png"
+    ],
+    "canvas": [
+      192,
+      192
+    ],
+    "anchor": [
+      96,
+      168
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_barracks_t3": {
+    "frames": [
+      "res://art/towers/bw_barracks_t3.png"
+    ],
+    "canvas": [
+      192,
+      192
+    ],
+    "anchor": [
+      96,
+      168
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_mage_t1": {
+    "frames": [
+      "res://art/towers/bw_mage_t1.png"
+    ],
+    "canvas": [
+      192,
+      192
+    ],
+    "anchor": [
+      96,
+      168
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_mage_t2": {
+    "frames": [
+      "res://art/towers/bw_mage_t2.png"
+    ],
+    "canvas": [
+      192,
+      192
+    ],
+    "anchor": [
+      96,
+      168
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_mage_t3": {
+    "frames": [
+      "res://art/towers/bw_mage_t3.png"
+    ],
+    "canvas": [
+      192,
+      192
+    ],
+    "anchor": [
+      96,
+      168
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_catapult_t1": {
+    "frames": [
+      "res://art/towers/bw_catapult_t1.png"
+    ],
+    "canvas": [
+      192,
+      192
+    ],
+    "anchor": [
+      96,
+      168
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_catapult_t2": {
+    "frames": [
+      "res://art/towers/bw_catapult_t2.png"
+    ],
+    "canvas": [
+      192,
+      192
+    ],
+    "anchor": [
+      96,
+      168
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_catapult_t3": {
+    "frames": [
+      "res://art/towers/bw_catapult_t3.png"
+    ],
+    "canvas": [
+      192,
+      192
+    ],
+    "anchor": [
+      96,
+      168
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_apple_tree": {
+    "frames": [
+      "res://art/env/bw_apple_tree.png"
+    ],
+    "canvas": [
+      290,
+      290
+    ],
+    "anchor": [
+      145,
+      283
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_scarecrow": {
+    "frames": [
+      "res://art/env/bw_scarecrow.png"
+    ],
+    "canvas": [
+      144,
+      174
+    ],
+    "anchor": [
+      72,
+      167
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_empty_slot": {
+    "frames": [
+      "res://art/env/bw_empty_slot.png"
+    ],
+    "canvas": [
+      110,
+      92
+    ],
+    "anchor": [
+      55,
+      85
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_bush": {
+    "frames": [
+      "res://art/env/bw_bush.png"
+    ],
+    "canvas": [
+      125,
+      94
+    ],
+    "anchor": [
+      62,
+      87
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_fence": {
+    "frames": [
+      "res://art/env/bw_fence.png"
+    ],
+    "canvas": [
+      186,
+      80
+    ],
+    "anchor": [
+      93,
+      73
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_flag": {
+    "frames": [
+      "res://art/env/bw_flag.png"
+    ],
+    "canvas": [
+      64,
+      104
+    ],
+    "anchor": [
+      32,
+      97
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_berries": {
+    "frames": [
+      "res://art/env/bw_berries.png"
+    ],
+    "canvas": [
+      133,
+      98
+    ],
+    "anchor": [
+      66,
+      91
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_mushrooms": {
+    "frames": [
+      "res://art/env/bw_mushrooms.png"
+    ],
+    "canvas": [
+      74,
+      57
+    ],
+    "anchor": [
+      37,
+      50
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_rocks": {
+    "frames": [
+      "res://art/env/bw_rocks.png"
+    ],
+    "canvas": [
+      115,
+      74
+    ],
+    "anchor": [
+      57,
+      67
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_road": {
+    "frames": [
+      "res://art/env/bw_road.png"
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_shadow": {
+    "frames": [
+      "res://art/env/bw_shadow.png"
+    ],
+    "canvas": [
+      96,
+      32
+    ],
+    "anchor": [
+      48,
+      16
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_guard_idle": {
+    "frames": [
+      "res://art/units/bw_guard_idle_01.png",
+      "res://art/units/bw_guard_idle_02.png",
+      "res://art/units/bw_guard_idle_03.png",
+      "res://art/units/bw_guard_idle_04.png"
+    ],
+    "canvas": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "fps": 3,
+    "loop": true
+  },
+  "bw_guard_walk": {
+    "frames": [
+      "res://art/units/bw_guard_walk_01.png",
+      "res://art/units/bw_guard_walk_02.png",
+      "res://art/units/bw_guard_walk_03.png",
+      "res://art/units/bw_guard_walk_04.png",
+      "res://art/units/bw_guard_walk_05.png",
+      "res://art/units/bw_guard_walk_06.png",
+      "res://art/units/bw_guard_walk_07.png",
+      "res://art/units/bw_guard_walk_08.png"
+    ],
+    "canvas": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "fps": 12,
+    "loop": true
+  },
+  "bw_guard_attack": {
+    "frames": [
+      "res://art/units/bw_guard_attack_01.png",
+      "res://art/units/bw_guard_attack_02.png",
+      "res://art/units/bw_guard_attack_03.png",
+      "res://art/units/bw_guard_attack_04.png",
+      "res://art/units/bw_guard_attack_05.png",
+      "res://art/units/bw_guard_attack_06.png"
+    ],
+    "canvas": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "fps": 12,
+    "loop": false
+  },
+  "bw_guard_hit": {
+    "frames": [
+      "res://art/units/bw_guard_hit_01.png",
+      "res://art/units/bw_guard_hit_02.png"
+    ],
+    "canvas": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "fps": 12,
+    "loop": false
+  },
+  "bw_guard_fall": {
+    "frames": [
+      "res://art/units/bw_guard_fall_01.png",
+      "res://art/units/bw_guard_fall_02.png",
+      "res://art/units/bw_guard_fall_03.png",
+      "res://art/units/bw_guard_fall_04.png",
+      "res://art/units/bw_guard_fall_05.png",
+      "res://art/units/bw_guard_fall_06.png"
+    ],
+    "canvas": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "fps": 12,
+    "loop": false
+  },
+  "bw_bandit_idle": {
+    "frames": [
+      "res://art/units/bw_bandit_idle_01.png",
+      "res://art/units/bw_bandit_idle_02.png",
+      "res://art/units/bw_bandit_idle_03.png",
+      "res://art/units/bw_bandit_idle_04.png"
+    ],
+    "canvas": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "fps": 3,
+    "loop": true
+  },
+  "bw_bandit_walk": {
+    "frames": [
+      "res://art/units/bw_bandit_walk_01.png",
+      "res://art/units/bw_bandit_walk_02.png",
+      "res://art/units/bw_bandit_walk_03.png",
+      "res://art/units/bw_bandit_walk_04.png",
+      "res://art/units/bw_bandit_walk_05.png",
+      "res://art/units/bw_bandit_walk_06.png",
+      "res://art/units/bw_bandit_walk_07.png",
+      "res://art/units/bw_bandit_walk_08.png"
+    ],
+    "canvas": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "fps": 12,
+    "loop": true
+  },
+  "bw_bandit_attack": {
+    "frames": [
+      "res://art/units/bw_bandit_attack_01.png",
+      "res://art/units/bw_bandit_attack_02.png",
+      "res://art/units/bw_bandit_attack_03.png",
+      "res://art/units/bw_bandit_attack_04.png",
+      "res://art/units/bw_bandit_attack_05.png",
+      "res://art/units/bw_bandit_attack_06.png"
+    ],
+    "canvas": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "fps": 12,
+    "loop": false
+  },
+  "bw_bandit_hit": {
+    "frames": [
+      "res://art/units/bw_bandit_hit_01.png",
+      "res://art/units/bw_bandit_hit_02.png"
+    ],
+    "canvas": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "fps": 12,
+    "loop": false
+  },
+  "bw_bandit_fall": {
+    "frames": [
+      "res://art/units/bw_bandit_fall_01.png",
+      "res://art/units/bw_bandit_fall_02.png",
+      "res://art/units/bw_bandit_fall_03.png",
+      "res://art/units/bw_bandit_fall_04.png",
+      "res://art/units/bw_bandit_fall_05.png",
+      "res://art/units/bw_bandit_fall_06.png"
+    ],
+    "canvas": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "fps": 12,
+    "loop": false
+  },
+  "bw_armored_idle": {
+    "frames": [
+      "res://art/units/bw_armored_idle_01.png",
+      "res://art/units/bw_armored_idle_02.png",
+      "res://art/units/bw_armored_idle_03.png",
+      "res://art/units/bw_armored_idle_04.png"
+    ],
+    "canvas": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "fps": 3,
+    "loop": true
+  },
+  "bw_armored_walk": {
+    "frames": [
+      "res://art/units/bw_armored_walk_01.png",
+      "res://art/units/bw_armored_walk_02.png",
+      "res://art/units/bw_armored_walk_03.png",
+      "res://art/units/bw_armored_walk_04.png",
+      "res://art/units/bw_armored_walk_05.png",
+      "res://art/units/bw_armored_walk_06.png",
+      "res://art/units/bw_armored_walk_07.png",
+      "res://art/units/bw_armored_walk_08.png"
+    ],
+    "canvas": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "fps": 12,
+    "loop": true
+  },
+  "bw_armored_attack": {
+    "frames": [
+      "res://art/units/bw_armored_attack_01.png",
+      "res://art/units/bw_armored_attack_02.png",
+      "res://art/units/bw_armored_attack_03.png",
+      "res://art/units/bw_armored_attack_04.png",
+      "res://art/units/bw_armored_attack_05.png",
+      "res://art/units/bw_armored_attack_06.png"
+    ],
+    "canvas": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "fps": 12,
+    "loop": false
+  },
+  "bw_armored_hit": {
+    "frames": [
+      "res://art/units/bw_armored_hit_01.png",
+      "res://art/units/bw_armored_hit_02.png"
+    ],
+    "canvas": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "fps": 12,
+    "loop": false
+  },
+  "bw_armored_fall": {
+    "frames": [
+      "res://art/units/bw_armored_fall_01.png",
+      "res://art/units/bw_armored_fall_02.png",
+      "res://art/units/bw_armored_fall_03.png",
+      "res://art/units/bw_armored_fall_04.png",
+      "res://art/units/bw_armored_fall_05.png",
+      "res://art/units/bw_armored_fall_06.png"
+    ],
+    "canvas": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "fps": 12,
+    "loop": false
+  },
+  "bw_wolf_idle": {
+    "frames": [
+      "res://art/units/bw_wolf_idle_01.png",
+      "res://art/units/bw_wolf_idle_02.png",
+      "res://art/units/bw_wolf_idle_03.png",
+      "res://art/units/bw_wolf_idle_04.png"
+    ],
+    "canvas": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "fps": 3,
+    "loop": true
+  },
+  "bw_wolf_walk": {
+    "frames": [
+      "res://art/units/bw_wolf_walk_01.png",
+      "res://art/units/bw_wolf_walk_02.png",
+      "res://art/units/bw_wolf_walk_03.png",
+      "res://art/units/bw_wolf_walk_04.png",
+      "res://art/units/bw_wolf_walk_05.png",
+      "res://art/units/bw_wolf_walk_06.png",
+      "res://art/units/bw_wolf_walk_07.png",
+      "res://art/units/bw_wolf_walk_08.png"
+    ],
+    "canvas": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "fps": 12,
+    "loop": true
+  },
+  "bw_wolf_attack": {
+    "frames": [
+      "res://art/units/bw_wolf_attack_01.png",
+      "res://art/units/bw_wolf_attack_02.png",
+      "res://art/units/bw_wolf_attack_03.png",
+      "res://art/units/bw_wolf_attack_04.png",
+      "res://art/units/bw_wolf_attack_05.png",
+      "res://art/units/bw_wolf_attack_06.png"
+    ],
+    "canvas": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "fps": 12,
+    "loop": false
+  },
+  "bw_wolf_hit": {
+    "frames": [
+      "res://art/units/bw_wolf_hit_01.png",
+      "res://art/units/bw_wolf_hit_02.png"
+    ],
+    "canvas": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "fps": 12,
+    "loop": false
+  },
+  "bw_wolf_fall": {
+    "frames": [
+      "res://art/units/bw_wolf_fall_01.png",
+      "res://art/units/bw_wolf_fall_02.png",
+      "res://art/units/bw_wolf_fall_03.png",
+      "res://art/units/bw_wolf_fall_04.png",
+      "res://art/units/bw_wolf_fall_05.png",
+      "res://art/units/bw_wolf_fall_06.png"
+    ],
+    "canvas": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      76
+    ],
+    "fps": 12,
+    "loop": false
+  },
+  "bw_arrow": {
+    "frames": [
+      "res://art/fx/bw_arrow.png"
+    ],
+    "canvas": [
+      48,
+      24
+    ],
+    "anchor": [
+      24,
+      12
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_stone": {
+    "frames": [
+      "res://art/fx/bw_stone.png"
+    ],
+    "canvas": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_mage_projectile": {
+    "frames": [
+      "res://art/fx/bw_mage_projectile_01.png",
+      "res://art/fx/bw_mage_projectile_02.png",
+      "res://art/fx/bw_mage_projectile_03.png",
+      "res://art/fx/bw_mage_projectile_04.png",
+      "res://art/fx/bw_mage_projectile_05.png",
+      "res://art/fx/bw_mage_projectile_06.png",
+      "res://art/fx/bw_mage_projectile_07.png",
+      "res://art/fx/bw_mage_projectile_08.png"
+    ],
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      32
+    ],
+    "fps": 16,
+    "loop": true
+  },
+  "bw_impact": {
+    "frames": [
+      "res://art/fx/bw_impact_01.png",
+      "res://art/fx/bw_impact_02.png",
+      "res://art/fx/bw_impact_03.png",
+      "res://art/fx/bw_impact_04.png",
+      "res://art/fx/bw_impact_05.png",
+      "res://art/fx/bw_impact_06.png",
+      "res://art/fx/bw_impact_07.png",
+      "res://art/fx/bw_impact_08.png"
+    ],
+    "canvas": [
+      112,
+      112
+    ],
+    "anchor": [
+      56,
+      56
+    ],
+    "fps": 16,
+    "loop": false
+  },
+  "bw_magic_hit": {
+    "frames": [
+      "res://art/fx/bw_magic_hit_01.png",
+      "res://art/fx/bw_magic_hit_02.png",
+      "res://art/fx/bw_magic_hit_03.png",
+      "res://art/fx/bw_magic_hit_04.png",
+      "res://art/fx/bw_magic_hit_05.png",
+      "res://art/fx/bw_magic_hit_06.png",
+      "res://art/fx/bw_magic_hit_07.png",
+      "res://art/fx/bw_magic_hit_08.png"
+    ],
+    "canvas": [
+      112,
+      112
+    ],
+    "anchor": [
+      56,
+      56
+    ],
+    "fps": 16,
+    "loop": false
+  },
+  "bw_dust": {
+    "frames": [
+      "res://art/fx/bw_dust_01.png",
+      "res://art/fx/bw_dust_02.png",
+      "res://art/fx/bw_dust_03.png",
+      "res://art/fx/bw_dust_04.png",
+      "res://art/fx/bw_dust_05.png",
+      "res://art/fx/bw_dust_06.png",
+      "res://art/fx/bw_dust_07.png",
+      "res://art/fx/bw_dust_08.png"
+    ],
+    "canvas": [
+      112,
+      112
+    ],
+    "anchor": [
+      56,
+      56
+    ],
+    "fps": 16,
+    "loop": false
+  },
+  "bw_build": {
+    "frames": [
+      "res://art/fx/bw_build_01.png",
+      "res://art/fx/bw_build_02.png",
+      "res://art/fx/bw_build_03.png",
+      "res://art/fx/bw_build_04.png",
+      "res://art/fx/bw_build_05.png",
+      "res://art/fx/bw_build_06.png",
+      "res://art/fx/bw_build_07.png",
+      "res://art/fx/bw_build_08.png"
+    ],
+    "canvas": [
+      112,
+      112
+    ],
+    "anchor": [
+      56,
+      56
+    ],
+    "fps": 16,
+    "loop": false
+  },
+  "bw_archer_release": {
+    "frames": [
+      "res://art/towers/bw_archer_release_01.png",
+      "res://art/towers/bw_archer_release_02.png",
+      "res://art/towers/bw_archer_release_03.png",
+      "res://art/towers/bw_archer_release_04.png",
+      "res://art/towers/bw_archer_release_05.png",
+      "res://art/towers/bw_archer_release_06.png",
+      "res://art/towers/bw_archer_release_07.png",
+      "res://art/towers/bw_archer_release_08.png"
+    ],
+    "canvas": [
+      192,
+      192
+    ],
+    "anchor": [
+      96,
+      168
+    ],
+    "fps": 16,
+    "loop": false
+  },
+  "bw_mage_release": {
+    "frames": [
+      "res://art/towers/bw_mage_release_01.png",
+      "res://art/towers/bw_mage_release_02.png",
+      "res://art/towers/bw_mage_release_03.png",
+      "res://art/towers/bw_mage_release_04.png",
+      "res://art/towers/bw_mage_release_05.png",
+      "res://art/towers/bw_mage_release_06.png",
+      "res://art/towers/bw_mage_release_07.png",
+      "res://art/towers/bw_mage_release_08.png"
+    ],
+    "canvas": [
+      192,
+      192
+    ],
+    "anchor": [
+      96,
+      168
+    ],
+    "fps": 16,
+    "loop": false
+  },
+  "bw_catapult_release": {
+    "frames": [
+      "res://art/towers/bw_catapult_release_01.png",
+      "res://art/towers/bw_catapult_release_02.png",
+      "res://art/towers/bw_catapult_release_03.png",
+      "res://art/towers/bw_catapult_release_04.png",
+      "res://art/towers/bw_catapult_release_05.png",
+      "res://art/towers/bw_catapult_release_06.png",
+      "res://art/towers/bw_catapult_release_07.png",
+      "res://art/towers/bw_catapult_release_08.png"
+    ],
+    "canvas": [
+      192,
+      192
+    ],
+    "anchor": [
+      96,
+      168
+    ],
+    "fps": 16,
+    "loop": false
+  },
+  "bw_barracks_doors": {
+    "frames": [
+      "res://art/towers/bw_barracks_doors_01.png",
+      "res://art/towers/bw_barracks_doors_02.png",
+      "res://art/towers/bw_barracks_doors_03.png",
+      "res://art/towers/bw_barracks_doors_04.png",
+      "res://art/towers/bw_barracks_doors_05.png",
+      "res://art/towers/bw_barracks_doors_06.png",
+      "res://art/towers/bw_barracks_doors_07.png",
+      "res://art/towers/bw_barracks_doors_08.png"
+    ],
+    "canvas": [
+      192,
+      192
+    ],
+    "anchor": [
+      96,
+      168
+    ],
+    "fps": 16,
+    "loop": false
+  },
+  "bw_flag_loop": {
+    "frames": [
+      "res://art/env/bw_flag_loop_01.png",
+      "res://art/env/bw_flag_loop_02.png",
+      "res://art/env/bw_flag_loop_03.png",
+      "res://art/env/bw_flag_loop_04.png",
+      "res://art/env/bw_flag_loop_05.png",
+      "res://art/env/bw_flag_loop_06.png",
+      "res://art/env/bw_flag_loop_07.png",
+      "res://art/env/bw_flag_loop_08.png",
+      "res://art/env/bw_flag_loop_09.png",
+      "res://art/env/bw_flag_loop_10.png"
+    ],
+    "canvas": [
+      80,
+      104
+    ],
+    "anchor": [
+      16,
+      98
+    ],
+    "fps": 10,
+    "loop": true
+  },
+  "bw_butterfly": {
+    "frames": [
+      "res://art/env/bw_butterfly_01.png",
+      "res://art/env/bw_butterfly_02.png",
+      "res://art/env/bw_butterfly_03.png",
+      "res://art/env/bw_butterfly_04.png",
+      "res://art/env/bw_butterfly_05.png",
+      "res://art/env/bw_butterfly_06.png",
+      "res://art/env/bw_butterfly_07.png",
+      "res://art/env/bw_butterfly_08.png"
+    ],
+    "canvas": [
+      36,
+      32
+    ],
+    "anchor": [
+      18,
+      16
+    ],
+    "fps": 12,
+    "loop": true
+  },
+  "bw_hud": {
+    "frames": [
+      "res://art/ui/bw_hud.png"
+    ],
+    "canvas": [
+      1920,
+      86
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_bar_bottom": {
+    "frames": [
+      "res://art/ui/bw_bar_bottom.png"
+    ],
+    "canvas": [
+      1920,
+      125
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_panel": {
+    "frames": [
+      "res://art/ui/bw_panel.png"
+    ],
+    "canvas": [
+      480,
+      340
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_button": {
+    "frames": [
+      "res://art/ui/bw_button.png"
+    ],
+    "canvas": [
+      190,
+      60
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_hover": {
+    "frames": [
+      "res://art/ui/bw_hover.png"
+    ],
+    "canvas": [
+      190,
+      60
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_selected": {
+    "frames": [
+      "res://art/ui/bw_selected.png"
+    ],
+    "canvas": [
+      190,
+      60
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_disabled": {
+    "frames": [
+      "res://art/ui/bw_disabled.png"
+    ],
+    "canvas": [
+      190,
+      60
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_badge": {
+    "frames": [
+      "res://art/ui/bw_badge.png"
+    ],
+    "canvas": [
+      80,
+      80
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_danger": {
+    "frames": [
+      "res://art/ui/bw_danger.png"
+    ],
+    "canvas": [
+      190,
+      60
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_icon_heart": {
+    "frames": [
+      "res://art/ui/bw_icon_heart.png"
+    ],
+    "canvas": [
+      56,
+      56
+    ],
+    "anchor": [
+      28,
+      28
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_icon_coin": {
+    "frames": [
+      "res://art/ui/bw_icon_coin.png"
+    ],
+    "canvas": [
+      56,
+      56
+    ],
+    "anchor": [
+      28,
+      28
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_icon_wave": {
+    "frames": [
+      "res://art/ui/bw_icon_wave.png"
+    ],
+    "canvas": [
+      56,
+      56
+    ],
+    "anchor": [
+      28,
+      28
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_icon_pause": {
+    "frames": [
+      "res://art/ui/bw_icon_pause.png"
+    ],
+    "canvas": [
+      56,
+      56
+    ],
+    "anchor": [
+      28,
+      28
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_icon_play": {
+    "frames": [
+      "res://art/ui/bw_icon_play.png"
+    ],
+    "canvas": [
+      56,
+      56
+    ],
+    "anchor": [
+      28,
+      28
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_icon_speed": {
+    "frames": [
+      "res://art/ui/bw_icon_speed.png"
+    ],
+    "canvas": [
+      56,
+      56
+    ],
+    "anchor": [
+      28,
+      28
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_icon_menu": {
+    "frames": [
+      "res://art/ui/bw_icon_menu.png"
+    ],
+    "canvas": [
+      56,
+      56
+    ],
+    "anchor": [
+      28,
+      28
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_icon_upgrade": {
+    "frames": [
+      "res://art/ui/bw_icon_upgrade.png"
+    ],
+    "canvas": [
+      56,
+      56
+    ],
+    "anchor": [
+      28,
+      28
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_icon_sell": {
+    "frames": [
+      "res://art/ui/bw_icon_sell.png"
+    ],
+    "canvas": [
+      56,
+      56
+    ],
+    "anchor": [
+      28,
+      28
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_icon_close": {
+    "frames": [
+      "res://art/ui/bw_icon_close.png"
+    ],
+    "canvas": [
+      56,
+      56
+    ],
+    "anchor": [
+      28,
+      28
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_icon_target": {
+    "frames": [
+      "res://art/ui/bw_icon_target.png"
+    ],
+    "canvas": [
+      56,
+      56
+    ],
+    "anchor": [
+      28,
+      28
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_icon_rally": {
+    "frames": [
+      "res://art/ui/bw_icon_rally.png"
+    ],
+    "canvas": [
+      56,
+      56
+    ],
+    "anchor": [
+      28,
+      28
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_icon_victory": {
+    "frames": [
+      "res://art/ui/bw_icon_victory.png"
+    ],
+    "canvas": [
+      56,
+      56
+    ],
+    "anchor": [
+      28,
+      28
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_icon_defeat": {
+    "frames": [
+      "res://art/ui/bw_icon_defeat.png"
+    ],
+    "canvas": [
+      56,
+      56
+    ],
+    "anchor": [
+      28,
+      28
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_hp_track": {
+    "frames": [
+      "res://art/ui/bw_hp_track.png"
+    ],
+    "canvas": [
+      48,
+      6
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_hp_enemy": {
+    "frames": [
+      "res://art/ui/bw_hp_enemy.png"
+    ],
+    "canvas": [
+      48,
+      6
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_hp_guard": {
+    "frames": [
+      "res://art/ui/bw_hp_guard.png"
+    ],
+    "canvas": [
+      48,
+      6
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_selection": {
+    "frames": [
+      "res://art/ui/bw_selection.png"
+    ],
+    "canvas": [
+      168,
+      58
+    ],
+    "anchor": [
+      84,
+      29
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_range": {
+    "frames": [
+      "res://art/ui/bw_range.png"
+    ],
+    "canvas": [
+      624,
+      624
+    ],
+    "anchor": [
+      312,
+      312
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_catapult_t1_release": {
+    "frames": [
+      "res://art/towers/bw_catapult_t1_release_01.png",
+      "res://art/towers/bw_catapult_t1_release_02.png",
+      "res://art/towers/bw_catapult_t1_release_03.png",
+      "res://art/towers/bw_catapult_t1_release_04.png",
+      "res://art/towers/bw_catapult_t1_release_05.png",
+      "res://art/towers/bw_catapult_t1_release_06.png",
+      "res://art/towers/bw_catapult_t1_release_07.png",
+      "res://art/towers/bw_catapult_t1_release_08.png"
+    ],
+    "canvas": [
+      192,
+      192
+    ],
+    "anchor": [
+      96,
+      168
+    ],
+    "fps": 16,
+    "loop": false
+  },
+  "bw_catapult_t2_release": {
+    "frames": [
+      "res://art/towers/bw_catapult_t2_release_01.png",
+      "res://art/towers/bw_catapult_t2_release_02.png",
+      "res://art/towers/bw_catapult_t2_release_03.png",
+      "res://art/towers/bw_catapult_t2_release_04.png",
+      "res://art/towers/bw_catapult_t2_release_05.png",
+      "res://art/towers/bw_catapult_t2_release_06.png",
+      "res://art/towers/bw_catapult_t2_release_07.png",
+      "res://art/towers/bw_catapult_t2_release_08.png"
+    ],
+    "canvas": [
+      192,
+      192
+    ],
+    "anchor": [
+      96,
+      168
+    ],
+    "fps": 16,
+    "loop": false
+  },
+  "bw_catapult_t3_release": {
+    "frames": [
+      "res://art/towers/bw_catapult_t3_release_01.png",
+      "res://art/towers/bw_catapult_t3_release_02.png",
+      "res://art/towers/bw_catapult_t3_release_03.png",
+      "res://art/towers/bw_catapult_t3_release_04.png",
+      "res://art/towers/bw_catapult_t3_release_05.png",
+      "res://art/towers/bw_catapult_t3_release_06.png",
+      "res://art/towers/bw_catapult_t3_release_07.png",
+      "res://art/towers/bw_catapult_t3_release_08.png"
+    ],
+    "canvas": [
+      192,
+      192
+    ],
+    "anchor": [
+      96,
+      168
+    ],
+    "fps": 16,
+    "loop": false
+  },
+  "bw_ground_test": {
+    "frames": [
+      "res://art/env/bw_ground.png"
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "fps": 0,
+    "loop": false
+  },
+  "bw_road_test": {
+    "frames": [
+      "res://art/env/bw_road.png"
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "fps": 0,
+    "loop": false
+  }
+}

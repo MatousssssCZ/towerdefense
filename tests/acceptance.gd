@@ -609,7 +609,11 @@ func t15() -> void:
 	var b: Array = await _play_main("user://test_manifest.json")
 	check(not a[4] and b[4], "bez PNG i s jedním PNG přes manifest")
 	check(a.slice(0, 3) == b.slice(0, 3), "shodné výsledky (životy %d, zlato %d, krok %d)" % [a[0], a[1], a[2]])
-	check(a[3] and b[3], "pád posledního protivníka se zobrazil")
+	var c: Array = await _play_main("res://art/manifest.json")
+	check(c[4] and main.art.load_errors.is_empty(), "dodaná grafika G načtena (%d ID, chyb načtení %d)" % [main.art.entries.size(), main.art.load_errors.size()])
+	check(a.slice(0, 3) == c.slice(0, 3), "s grafikou G shodné výsledky (životy %d, zlato %d, krok %d)" % [c[0], c[1], c[2]])
+	check(main.art.missing.is_empty(), "při hře s grafikou G nechybělo žádné ID" if main.art.missing.is_empty() else "chybí ID: " + ", ".join(PackedStringArray(main.art.missing.keys())))
+	check(a[3] and b[3] and c[3], "pád posledního protivníka se zobrazil")
 	main.restart(true)
 	await process_frame
 	check(main.view.effects.is_empty() and main.view.corpses.is_empty() and main.view.release_t.is_empty(), "po restartu žádné obrazové efekty")

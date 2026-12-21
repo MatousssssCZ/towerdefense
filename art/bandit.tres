@@ -1,0 +1,134 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_attack_01.png" id="1_es4k6"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_attack_02.png" id="2_124nt"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_attack_03.png" id="3_8kgoi"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_attack_04.png" id="4_dq87m"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_attack_05.png" id="5_ryk2u"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_attack_06.png" id="6_72pdk"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_fall_01.png" id="7_ipkb6"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_fall_02.png" id="8_pn630"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_fall_03.png" id="9_flxbl"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_fall_04.png" id="10_03fuo"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_fall_05.png" id="11_4wvnb"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_fall_06.png" id="12_xu1ak"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_hit_01.png" id="13_55s2w"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_hit_02.png" id="14_y46h5"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_idle_01.png" id="15_1lxsn"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_idle_02.png" id="16_np6we"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_idle_03.png" id="17_4pi4c"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_idle_04.png" id="18_khhji"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_walk_01.png" id="19_1q70i"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_walk_02.png" id="20_yvqel"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_walk_03.png" id="21_8rycq"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_walk_04.png" id="22_jksyo"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_walk_05.png" id="23_esbct"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_walk_06.png" id="24_e61rh"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_walk_07.png" id="25_xod68"]
+[ext_resource type="Texture2D" path="res://art/units/bw_bandit_walk_08.png" id="26_8x5bj"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_es4k6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_124nt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8kgoi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dq87m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ryk2u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_72pdk")
+}],
+"loop": 0,
+"name": &"bw_bandit_attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_ipkb6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_pn630")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_flxbl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_03fuo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_4wvnb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_xu1ak")
+}],
+"loop": 0,
+"name": &"bw_bandit_fall",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_55s2w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_y46h5")
+}],
+"loop": 0,
+"name": &"bw_bandit_hit",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_1lxsn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_np6we")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_4pi4c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_khhji")
+}],
+"loop": 1,
+"name": &"bw_bandit_idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_1q70i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_yvqel")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_8rycq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_jksyo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_esbct")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_e61rh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_xod68")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_8x5bj")
+}],
+"loop": 1,
+"name": &"bw_bandit_walk",
+"speed": 12.0
+}]

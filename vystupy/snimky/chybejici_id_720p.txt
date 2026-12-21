@@ -1,0 +1,4 @@
+Chybějící ID při kreslení: 0
+
+Chyby načtení: 0
+

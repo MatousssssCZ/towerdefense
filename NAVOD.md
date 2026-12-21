@@ -1,6 +1,6 @@
 # Bramblewatch 0.1: návod pro Matouše
 
-Tohle je první hratelná verze mapy **U jabloně**. Grafika je zatím **zástupná**: postavy a budovy jsou nakreslené kódem a dají se vyměnit za obrázky od ChatGPT. Hotová komerční hra to není.
+Tohle je první hratelná verze mapy **U jabloně**, teď už s **grafikou od ChatGPT** (balíček Grafika_01): mapa, budovy, animované postavy, střely, efekty a české UI. Hotová komerční hra to není.
 
 ## Co lze hrát
 
@@ -17,7 +17,7 @@ Tohle je první hratelná verze mapy **U jabloně**. Grafika je zatím **zástup
 ## Jak hru spustím na Windows
 
 1. Na GitHubu otevři repozitář `MatousssssCZ/towerdefense`.
-2. Přejdi do složky **`vystupy`** a klikni na soubor **`Bramblewatch-0.1.0-b1-Windows.zip`**. Vpravo nahoře klikni na **Download** (ikona šipky dolů).
+2. Přejdi do složky **`vystupy`** a klikni na soubor **`Bramblewatch-0.1.0-b2-Windows.zip`**. Vpravo nahoře klikni na **Download** (ikona šipky dolů).
 3. ZIP rozbal, například na plochu: pravé tlačítko myši, **Extrahovat vše**.
 4. Ve složce poklepej na **`Bramblewatch.exe`**. Soubor `Bramblewatch.pck` musí ležet ve stejné složce.
 5. Windows může ukázat modré okno „Systém Windows ochránil váš počítač“. Klikni na **Další informace** a potom na **Přesto spustit**. Hra není digitálně podepsaná, proto to hlásí.
@@ -43,7 +43,7 @@ V hlavním menu klikni na **Vývojář…**:
 
 - **Zdroj HP: original / proposed.** `original` jsou životy nepřátel přesně podle zadání. `proposed` je návrh od ChatGPT (soubor `Profil.json`). Když návrh k datům nesedí, hra použije `original` a nahoře ukáže varování.
 - **Výtvarný náhled** postaví budovy podle návrhu rozmístění z výtvarného zadání. **Zátěžový test** pustí 20 nepřátel proti 6 vojákům. Ani jeden z těchto režimů se nezapočítává do měření.
-- **Exportovat měření** uloží tvoje odehrané partie do archivu `Bramblewatch_mereni_0.1.0-b1-hra.zip`.
+- **Exportovat měření** uloží tvoje odehrané partie do archivu `Bramblewatch_mereni_0.1.0-b2-hra.zip`.
 - **Otevřít složku měření** otevře složku s archivy. Na Windows je to `%APPDATA%\Bramblewatch\reports`.
 - **Seznam chybějící grafiky** uloží do stejné složky soubor `chybejici_grafika.csv`.
 
@@ -53,10 +53,11 @@ Všechno je v repozitáři ve složce **`vystupy`**:
 
 | Soubor | Co to je |
 |---|---|
-| `Bramblewatch_mereni_0.1.0-b1.zip` | Archiv měření: 288 automaticky odehraných partií, vlny, věže, příkazy, testy a srovnání s historickým simulátorem. Archiv slouží k vyhodnocení balancu; do Godotu se neimportuje. |
+| `Bramblewatch_mereni_0.1.0-b2.zip` | Archiv měření: 288 automaticky odehraných partií, vlny, věže, příkazy, testy a srovnání s historickým simulátorem. Archiv slouží k vyhodnocení balancu; do Godotu se neimportuje. |
 | `MERENI.md` | Stručné shrnutí výsledků měření. Žádné změny balancu nejsou provedené. |
-| `snimky/` | Snímky mapy v 1920 × 1080 s UI i bez UI, snímky v 1280 × 720, čistý podklad cesty a parcel pro grafika, výtvarný náhled a zátěžový test |
-| `POZADAVKY_GRAFIKA.csv` | Seznam všech 51 grafických ID (P1–P3) s rozměrem plátna, kotvou, počtem snímků a směrem. Zatím chybí všechny. |
+| `GRAFIKA_INTEGRACE.md` | Zpráva pro ChatGPT o zapojení grafiky: co se použilo, co ne, co chybí (nic) a na co se při korekcích podívat |
+| `snimky/` | Snímky v 1920 × 1080 a 1280 × 720: celá mapa, prázdná mapa, nákupní menu, přeplněná vlna, pauza, výhra, výběr věže, kasárna. `bitva_1x.gif` je 8 s bitvy v normální rychlosti. |
+| `POZADAVKY_GRAFIKA.csv` | Seznam všech 51 grafických ID (P1–P3) s rozměrem plátna, kotvou, počtem snímků a směrem. Všech 51 je dodáno. |
 | `../qa/Testy.csv` | Vyplněné výsledky přejímacích testů T01–T16 |
 
 ## Jak přidat obrázky od ChatGPT

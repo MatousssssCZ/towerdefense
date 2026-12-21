@@ -1,5 +1,7 @@
 # Grafika pro Bramblewatch
 
+**Stav:** zapojený balíček G „Grafika_01“ (90 ID, z toho všech 51 požadovaných P1–P3). Obsah `preview/art` z balíčku je tu beze změny; `dekorace.json` jsou doporučené pozice dekorací z `docs/`. Popis zapojení je ve `vystupy/GRAFIKA_INTEGRACE.md`.
+
 Hra kreslí všechno kódem (`scripts/view/figures.gd`), dokud pro dané ID nedostane obrázek. Obrázky se zapisují do `art/manifest.json` a klíčem je ID z `vystupy/POZADAVKY_GRAFIKA.csv`. Ten seznam odpovídá `predani/art/Podklady.csv`, řádky P1–P3.
 
 ## Pravidla pro PNG

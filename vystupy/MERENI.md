@@ -1,6 +1,6 @@
-# Měření Bramblewatch 0.1.0-b1 (pro ChatGPT)
+# Měření Bramblewatch 0.1.0-b2 (pro ChatGPT)
 
-Archiv: `Bramblewatch_mereni_0.1.0-b1.zip`. Obsahuje meta.json, data/, partie.csv, vlny.csv, veze.csv, prikazy.csv, Testy.csv a rozdily.md.
+Archiv: `Bramblewatch_mereni_0.1.0-b2.zip`. Sestavení b2 přidalo jen grafiku; tabulky partií, vln, věží a příkazů jsou bajtově shodné s b1. Obsahuje meta.json, data/, partie.csv, vlny.csv, veze.csv, prikazy.csv, Testy.csv a rozdily.md.
 
 Údaje o běhu:
 

@@ -41,12 +41,20 @@ var lbl_msg: Label
 var msg_until := 0.0
 
 var overlay: Control      # pauza / potvrzení / výsledek
+var sel_box: StyleBox     # vybraná priorita (bw_selected – modrá, světlé písmo)
+var sel_font := Fig.INKOUST
 var paused_tag: Label
+var _dialog_icon := ""
 
 
 func _ready() -> void:
 	layer = 10
 	theme_ui = make_theme()
+	sel_box = ui_box("bw_selected", null)
+	if sel_box != null:
+		sel_font = Fig.SMETANA
+	else:
+		sel_box = theme_ui.get_stylebox("pressed", "Button")
 	_build_top()
 	_build_bottom()
 	overlay = Control.new()
@@ -70,10 +78,10 @@ static func make_theme() -> Theme:
 		s.content_margin_top = 6
 		s.content_margin_bottom = 6
 		return s
-	th.set_stylebox("normal", "Button", mk.call(Fig.SMETANA, Fig.INKOUST, 3))
-	th.set_stylebox("hover", "Button", mk.call(Fig.SMETANA.lightened(0.4), Fig.MED.darkened(0.2), 3))
-	th.set_stylebox("pressed", "Button", mk.call(Fig.MED, Fig.INKOUST, 3))
-	th.set_stylebox("disabled", "Button", mk.call(Color8(205, 190, 160), Color8(140, 125, 105), 2))
+	th.set_stylebox("normal", "Button", ui_box("bw_button", mk.call(Fig.SMETANA, Fig.INKOUST, 3)))
+	th.set_stylebox("hover", "Button", ui_box("bw_hover", mk.call(Fig.SMETANA.lightened(0.4), Fig.MED.darkened(0.2), 3)))
+	th.set_stylebox("pressed", "Button", ui_box("bw_hover", mk.call(Fig.MED, Fig.INKOUST, 3)))
+	th.set_stylebox("disabled", "Button", ui_box("bw_disabled", mk.call(Color8(205, 190, 160), Color8(140, 125, 105), 2)))
 	th.set_stylebox("focus", "Button", StyleBoxEmpty.new())
 	th.set_color("font_color", "Button", Fig.INKOUST)
 	th.set_color("font_hover_color", "Button", Fig.INKOUST)
@@ -81,8 +89,68 @@ static func make_theme() -> Theme:
 	th.set_color("font_disabled_color", "Button", Color8(120, 105, 90))
 	th.set_color("font_color", "Label", Fig.INKOUST)
 	th.set_stylebox("panel", "Panel", mk.call(Color8(236, 214, 165), Fig.INKOUST, 4))
-	th.set_stylebox("panel", "PanelContainer", mk.call(Fig.SMETANA, Fig.INKOUST, 4))
+	var pc := ui_box("bw_panel", mk.call(Fig.SMETANA, Fig.INKOUST, 4))
+	if pc is StyleBoxTexture:
+		pc.content_margin_left = 40
+		pc.content_margin_right = 40
+		pc.content_margin_top = 32
+		pc.content_margin_bottom = 32
+	th.set_stylebox("panel", "PanelContainer", pc)
 	return th
+
+
+## Textura UI z balíčku G (res://art/ui) jako devítidílný rám s okraji 16 px;
+## když chybí, vrátí se náhradní plochý styl.
+static func ui_box(id: String, fallback: StyleBox) -> StyleBox:
+	var tex := ui_tex(id)
+	if tex == null:
+		return fallback
+	var s := StyleBoxTexture.new()
+	s.texture = tex
+	s.texture_margin_left = 16
+	s.texture_margin_right = 16
+	s.texture_margin_top = 16
+	s.texture_margin_bottom = 16
+	s.content_margin_left = 14
+	s.content_margin_right = 14
+	s.content_margin_top = 8
+	s.content_margin_bottom = 8
+	return s
+
+
+static func ui_tex(id: String) -> Texture2D:
+	return ui_tex_path("res://art/ui/%s.png" % id)
+
+
+static func ui_tex_path(path: String) -> Texture2D:
+	if ResourceLoader.exists(path):
+		var r = load(path)
+		if r is Texture2D:
+			return r
+	return null
+
+
+## Ikona bw_icon_* do tlačítka nebo popisku (64 px výšky panelu → 40 px ikona).
+func _icon(id: String) -> Texture2D:
+	return ui_tex("bw_icon_" + id)
+
+
+func _icon_label(parent: Node, icon: String, text: String, size: int, col: Color) -> Label:
+	var tex := _icon(icon)
+	if tex != null:
+		var box := HBoxContainer.new()
+		box.add_theme_constant_override("separation", 6)
+		parent.add_child(box)
+		var tr := TextureRect.new()
+		tr.texture = tex
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.custom_minimum_size = Vector2(48, 48)
+		tr.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(tr)
+		return _label(box, text, size, col)
+	return _label(parent, text, size, col)
 
 
 func _label(parent: Node, text := "", size := 26, col := Fig.INKOUST) -> Label:
@@ -110,18 +178,21 @@ func _build_top() -> void:
 	top.theme = theme_ui
 	top.position = Vector2(0, 0)
 	top.size = Vector2(1920, 96)
+	top.add_theme_stylebox_override("panel", ui_box("bw_hud", theme_ui.get_stylebox("panel", "Panel")))
 	top.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(top)
 	var row := HBoxContainer.new()
 	row.position = Vector2(24, 12)
 	row.size = Vector2(1872, 72)
-	row.add_theme_constant_override("separation", 36)
+	row.add_theme_constant_override("separation", 28)
 	top.add_child(row)
-	lbl_lives = _label(row, "Životy 20", 38, Fig.CIHLOVA)
-	lbl_gold = _label(row, "Zlato 300", 38, Fig.KASTAN)
-	lbl_wave = _label(row, "Vlna 0 / 10", 38)
+	lbl_lives = _icon_label(row, "heart", "Životy 20", 38, Fig.CIHLOVA)
+	lbl_gold = _icon_label(row, "coin", "Zlato 300", 38, Fig.KASTAN)
+	lbl_wave = _icon_label(row, "wave", "Vlna 0 / 10", 38, Fig.INKOUST)
 	lbl_info = _label(row, "", 24, Fig.INKOUST.lightened(0.3))
 	lbl_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lbl_info.clip_text = true   # dlouhý popisek nesmí vytlačit tlačítka z panelu
+	lbl_info.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	lbl_info.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	for l in [lbl_lives, lbl_gold, lbl_wave]:
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -131,6 +202,12 @@ func _build_top() -> void:
 	btn_speed = _button(row, "Rychlost 1×", func(): main.toggle_speed(), 28)
 	btn_pause = _button(row, "Pauza", func(): main.toggle_pause(), 28)
 	btn_menu = _button(row, "Menu", func(): main.open_pause_menu(), 28)
+	btn_speed.icon = _icon("speed")
+	btn_pause.icon = _icon("pause")
+	btn_menu.icon = _icon("menu")
+	for b in [btn_speed, btn_pause, btn_menu]:
+		b.expand_icon = false
+		b.add_theme_constant_override("icon_max_width", 40)
 	lbl_warn = Label.new()
 	lbl_warn.position = Vector2(24, 100)
 	lbl_warn.add_theme_font_size_override("font_size", 24)
@@ -146,6 +223,7 @@ func _build_bottom() -> void:
 	bottom.theme = theme_ui
 	bottom.position = Vector2(0, 948)
 	bottom.size = Vector2(1920, 132)
+	bottom.add_theme_stylebox_override("panel", ui_box("bw_bar_bottom", theme_ui.get_stylebox("panel", "Panel")))
 	bottom.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(bottom)
 	# kontextová část
@@ -170,6 +248,8 @@ func _build_bottom() -> void:
 	for t in BUILD_ORDER:
 		var b := _button(build_box, "", func(): main.cmd_build(t), 22)
 		b.custom_minimum_size = Vector2(300, 64)
+		b.icon = ui_tex_path("res://art/towers/bw_%s_t1.png" % t)
+		b.add_theme_constant_override("icon_max_width", 56)
 		b.mouse_entered.connect(func(): main.view.hover_build = t)
 		b.mouse_exited.connect(func(): main.view.hover_build = "")
 		build_btns[t] = b
@@ -186,6 +266,17 @@ func _build_bottom() -> void:
 	btn_sell = _button(row, "", func(): main.cmd_sell(), 22)
 	for b in [btn_rally, btn_upgrade, btn_sell]:
 		b.custom_minimum_size = Vector2(0, 64)
+		b.add_theme_constant_override("icon_max_width", 36)
+	btn_rally.icon = _icon("rally")
+	btn_upgrade.icon = _icon("upgrade")
+	btn_sell.icon = _icon("sell")
+	# prodej = nevratná akce: červené tlačítko se světlým písmem
+	var danger := ui_box("bw_danger", null)
+	if danger != null:
+		btn_sell.add_theme_stylebox_override("normal", danger)
+		btn_sell.add_theme_stylebox_override("hover", danger)
+		btn_sell.add_theme_color_override("font_color", Fig.SMETANA)
+		btn_sell.add_theme_color_override("font_hover_color", Color.WHITE)
 	# start vlny
 	var right := VBoxContainer.new()
 	right.position = Vector2(1480, 8)
@@ -243,6 +334,9 @@ func refresh(b) -> void:
 	paused_tag.text = "PAUZA" if b.paused else ""
 	btn_speed.text = "Rychlost %d×" % main.speed
 	btn_pause.text = "Pokračovat" if b.paused else "Pauza"
+	var pic := _icon("play" if b.paused else "pause")
+	if btn_pause.icon != pic:
+		btn_pause.icon = pic
 	# start vlny: jediný příkaz v přípravě
 	if b.phase == "prep":
 		btn_start.text = "Spustit vlnu %d" % (b.wave + 1)
@@ -328,11 +422,17 @@ func _ctx(b, locked: bool, show: Dictionary) -> void:
 		for p in prio_btns:
 			var pb: Button = prio_btns[p]
 			if t.priority == p:
-				pb.add_theme_stylebox_override("normal", theme_ui.get_stylebox("pressed", "Button"))
-				pb.add_theme_stylebox_override("disabled", theme_ui.get_stylebox("pressed", "Button"))
+				pb.add_theme_stylebox_override("normal", sel_box)
+				pb.add_theme_stylebox_override("disabled", sel_box)
+				pb.add_theme_stylebox_override("hover", sel_box)
+				pb.add_theme_color_override("font_color", sel_font)
+				pb.add_theme_color_override("font_hover_color", sel_font)
+				pb.add_theme_color_override("font_disabled_color", sel_font)
 			else:
-				pb.remove_theme_stylebox_override("normal")
-				pb.remove_theme_stylebox_override("disabled")
+				for st in ["normal", "disabled", "hover"]:
+					pb.remove_theme_stylebox_override(st)
+				for fc in ["font_color", "font_hover_color", "font_disabled_color"]:
+					pb.remove_theme_color_override(fc)
 			pb.disabled = lock_reason != ""
 	show[ctx_hint] = false
 	if lock_reason != "":
@@ -381,6 +481,15 @@ func _dialog(title: String, lines: String, buttons: Array) -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 18)
 	box.add_child(v)
+	if _dialog_icon != "" and _icon(_dialog_icon) != null:
+		var ic := TextureRect.new()
+		ic.texture = _icon(_dialog_icon)
+		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ic.custom_minimum_size = Vector2(0, 96)
+		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v.add_child(ic)
+	_dialog_icon = ""
 	var t := _label(v, title, 52)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if lines != "":
@@ -408,6 +517,7 @@ func confirm(question: String, yes: Callable, no: Callable) -> void:
 
 func show_result(b) -> void:
 	var won: bool = b.phase == "won"
+	_dialog_icon = "victory" if won else "defeat"
 	_dialog("Vítězství!" if won else "Prohra",
 		"Zbývající životy: %d · vlna %d / %d" % [b.lives, b.wave, b.total_waves], [
 		["Hrát znovu", func(): main.restart(false)],

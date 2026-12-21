@@ -68,8 +68,9 @@ func _selftest() -> void:
 		b.start_wave()
 		while b.phase == "wave":
 			b.step()
-	print("SELFTEST data=%s otisk=%s profil=%s vysledek=%s vlna=%d zivoty=%d zlato=%d" % [
-		data.errors.is_empty(), data.fingerprint().left(12), b.actual_profile, b.phase, b.wave, b.lives, b.gold])
+	print("SELFTEST data=%s otisk=%s profil=%s vysledek=%s vlna=%d zivoty=%d zlato=%d grafika=%d/%d chyby_grafiky=%d" % [
+		data.errors.is_empty(), data.fingerprint().left(12), b.actual_profile, b.phase, b.wave, b.lives, b.gold,
+		art.SPEC.size() - art.missing_ids().size(), art.SPEC.size(), art.load_errors.size()])
 	get_tree().quit(0 if b.phase == "won" or b.phase == "lost" else 1)
 
 

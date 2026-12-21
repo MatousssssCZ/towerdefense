@@ -1,0 +1,134 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_attack_01.png" id="1_kyait"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_attack_02.png" id="2_f4git"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_attack_03.png" id="3_dv8hd"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_attack_04.png" id="4_458qm"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_attack_05.png" id="5_b3qir"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_attack_06.png" id="6_ipgu1"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_fall_01.png" id="7_bdi3y"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_fall_02.png" id="8_38spu"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_fall_03.png" id="9_euhyc"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_fall_04.png" id="10_40fvm"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_fall_05.png" id="11_5nxi6"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_fall_06.png" id="12_khfqm"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_hit_01.png" id="13_15n4m"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_hit_02.png" id="14_simkd"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_idle_01.png" id="15_ef05j"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_idle_02.png" id="16_rbgfl"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_idle_03.png" id="17_q0gn3"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_idle_04.png" id="18_u52r5"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_walk_01.png" id="19_qybse"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_walk_02.png" id="20_xcyyo"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_walk_03.png" id="21_1uc4n"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_walk_04.png" id="22_roi0m"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_walk_05.png" id="23_dbd2j"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_walk_06.png" id="24_ywr6q"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_walk_07.png" id="25_4xcrw"]
+[ext_resource type="Texture2D" path="res://art/units/bw_armored_walk_08.png" id="26_28hal"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_kyait")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_f4git")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_dv8hd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_458qm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_b3qir")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ipgu1")
+}],
+"loop": 0,
+"name": &"bw_armored_attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_bdi3y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_38spu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_euhyc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_40fvm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_5nxi6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_khfqm")
+}],
+"loop": 0,
+"name": &"bw_armored_fall",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_15n4m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_simkd")
+}],
+"loop": 0,
+"name": &"bw_armored_hit",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_ef05j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_rbgfl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_q0gn3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_u52r5")
+}],
+"loop": 1,
+"name": &"bw_armored_idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_qybse")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_xcyyo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_1uc4n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_roi0m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_dbd2j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_ywr6q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_4xcrw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_28hal")
+}],
+"loop": 1,
+"name": &"bw_armored_walk",
+"speed": 12.0
+}]

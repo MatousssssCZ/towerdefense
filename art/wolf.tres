@@ -1,0 +1,134 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_attack_01.png" id="1_4a0u4"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_attack_02.png" id="2_q8yg2"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_attack_03.png" id="3_u3pmx"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_attack_04.png" id="4_hd1mb"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_attack_05.png" id="5_uf5f7"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_attack_06.png" id="6_884bq"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_fall_01.png" id="7_yxc5n"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_fall_02.png" id="8_bsmvh"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_fall_03.png" id="9_ik32e"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_fall_04.png" id="10_aqgi0"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_fall_05.png" id="11_68ruk"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_fall_06.png" id="12_h55mi"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_hit_01.png" id="13_uo468"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_hit_02.png" id="14_tne6s"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_idle_01.png" id="15_8tun8"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_idle_02.png" id="16_3lxdi"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_idle_03.png" id="17_prpx0"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_idle_04.png" id="18_2cdcw"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_walk_01.png" id="19_0msh4"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_walk_02.png" id="20_okshk"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_walk_03.png" id="21_lv5f8"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_walk_04.png" id="22_40m03"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_walk_05.png" id="23_cioao"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_walk_06.png" id="24_36q8o"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_walk_07.png" id="25_gd2pp"]
+[ext_resource type="Texture2D" path="res://art/units/bw_wolf_walk_08.png" id="26_r0e3k"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_4a0u4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_q8yg2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_u3pmx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_hd1mb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_uf5f7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_884bq")
+}],
+"loop": 0,
+"name": &"bw_wolf_attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_yxc5n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_bsmvh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ik32e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_aqgi0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_68ruk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_h55mi")
+}],
+"loop": 0,
+"name": &"bw_wolf_fall",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_uo468")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_tne6s")
+}],
+"loop": 0,
+"name": &"bw_wolf_hit",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_8tun8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_3lxdi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_prpx0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_2cdcw")
+}],
+"loop": 1,
+"name": &"bw_wolf_idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_0msh4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_okshk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_lv5f8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_40m03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_cioao")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_36q8o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_gd2pp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_r0e3k")
+}],
+"loop": 1,
+"name": &"bw_wolf_walk",
+"speed": 12.0
+}]

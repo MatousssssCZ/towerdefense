@@ -51,6 +51,7 @@ func _run() -> void:
 		await _play_to_wave(6, 900)
 		main.view.selected = 3
 		await shot("bitva_720p")
+		_report_missing()
 		quit()
 		return
 	await shot("menu")
@@ -58,6 +59,9 @@ func _run() -> void:
 	await _click_test()
 	main.start_game()
 	await shot("priprava_s_ui")
+	main.view.selected = 0
+	await shot("nakupni_menu")
+	main.view.selected = -1
 	await _play_to_wave(6, 900)
 	main.view.selected = 3
 	await shot("bitva_1080p_s_ui")
@@ -95,7 +99,31 @@ func _run() -> void:
 	await shot("zatezovy_test")
 	main.hud.visible = false
 	await shot("zatezovy_test_bez_ui")
+	main.hud.visible = true
+	main.open_pause_menu()
+	await shot("pauza")
+	main.close_pause_menu()
+	# celá bitva do konce (výhra nebo prohra podle strategie)
+	main.start_game()
+	await _play_to_wave(10, 0)
+	while main.battle.phase == "wave":
+		sim(600)
+		await process_frame
+	main._process(0.0)
+	await frames(3)
+	await shot("vysledek_" + main.battle.phase)
+	_report_missing()
 	quit()
+
+
+func _report_missing() -> void:
+	var ids := PackedStringArray(main.art.missing.keys())
+	ids.sort()
+	var txt := "Chybějící ID při kreslení: %d\n%s\nChyby načtení: %d\n%s\n" % [ids.size(), "\n".join(ids), main.art.load_errors.size(), "\n".join(main.art.load_errors)]
+	var f := FileAccess.open(out.path_join("chybejici_id_%dp.txt" % root.size.y), FileAccess.WRITE)
+	f.store_string(txt)
+	f.close()
+	print(txt)
 
 
 ## T07: skutečná kliknutí myší v okně (souřadnice okna → herní souřadnice).

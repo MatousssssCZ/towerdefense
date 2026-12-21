@@ -115,12 +115,27 @@ func has(id: String) -> bool:
 	return false
 
 
+## Snímek animace podle obrazového času a fps z manifestu.
+func frame_at(id: String, t: float, default_fps := 12.0) -> int:
+	var f := default_fps
+	if entries.has(id) and entries[id].fps > 0.0:
+		f = entries[id].fps
+	return int(t * f)
+
+
+func texture(id: String, frame := 0) -> Texture2D:
+	if not has(id):
+		return null
+	var frames: Array = entries[id].frames
+	return frames[clampi(frame, 0, frames.size() - 1)]
+
+
 func frame_count(id: String) -> int:
 	return entries[id].frames.size() if entries.has(id) else int(SPEC.get(id, {}).get("frames", 1))
 
 
 ## Nakreslí snímek k patě `foot`. Vrací false, když ID chybí (kreslí se náhrada).
-func draw(ci: CanvasItem, id: String, foot: Vector2, frame := 0, flip := false, mod := Color.WHITE, rot := 0.0) -> bool:
+func draw(ci: CanvasItem, id: String, foot: Vector2, frame := 0, flip := false, mod := Color.WHITE, rot := 0.0, scl := Vector2.ONE) -> bool:
 	if not has(id):
 		return false
 	var e: Dictionary = entries[id]
@@ -128,7 +143,7 @@ func draw(ci: CanvasItem, id: String, foot: Vector2, frame := 0, flip := false, 
 	var f := frame % frames.size() if e.loop else clampi(frame, 0, frames.size() - 1)
 	var tex: Texture2D = frames[f]
 	var anchor := Vector2(e.anchor)
-	ci.draw_set_transform(foot, rot, Vector2(-1 if flip else 1, 1))
+	ci.draw_set_transform(foot, rot, Vector2(-scl.x if flip else scl.x, scl.y))
 	ci.draw_texture(tex, -anchor, mod)
 	ci.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	return true

@@ -7,6 +7,7 @@ var kind := ""
 var key := ""
 var ref
 var ref2
+var flip := false   # poslední orientace (ve svislém pohybu se drží)
 
 
 func _draw() -> void:

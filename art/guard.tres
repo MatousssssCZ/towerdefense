@@ -1,0 +1,134 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_attack_01.png" id="1_p4ci5"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_attack_02.png" id="2_p6yy3"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_attack_03.png" id="3_r81hu"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_attack_04.png" id="4_5o3to"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_attack_05.png" id="5_g0c5j"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_attack_06.png" id="6_e3mp7"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_fall_01.png" id="7_jiks0"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_fall_02.png" id="8_0i7xe"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_fall_03.png" id="9_rwr1q"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_fall_04.png" id="10_nlofr"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_fall_05.png" id="11_r2i8o"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_fall_06.png" id="12_t4wxg"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_hit_01.png" id="13_2w1t7"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_hit_02.png" id="14_cng2b"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_idle_01.png" id="15_4d0m2"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_idle_02.png" id="16_v3yjy"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_idle_03.png" id="17_bkpqx"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_idle_04.png" id="18_uewhv"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_walk_01.png" id="19_f3br6"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_walk_02.png" id="20_7hc2u"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_walk_03.png" id="21_w0igi"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_walk_04.png" id="22_6ooib"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_walk_05.png" id="23_nrpfq"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_walk_06.png" id="24_bj76h"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_walk_07.png" id="25_4d8ap"]
+[ext_resource type="Texture2D" path="res://art/units/bw_guard_walk_08.png" id="26_6xlsl"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_p4ci5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_p6yy3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_r81hu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5o3to")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_g0c5j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_e3mp7")
+}],
+"loop": 0,
+"name": &"bw_guard_attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_jiks0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_0i7xe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_rwr1q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_nlofr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_r2i8o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_t4wxg")
+}],
+"loop": 0,
+"name": &"bw_guard_fall",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_2w1t7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_cng2b")
+}],
+"loop": 0,
+"name": &"bw_guard_hit",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_4d0m2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_v3yjy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_bkpqx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_uewhv")
+}],
+"loop": 1,
+"name": &"bw_guard_idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_f3br6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_7hc2u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_w0igi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_6ooib")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_nrpfq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_bj76h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_4d8ap")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_6xlsl")
+}],
+"loop": 1,
+"name": &"bw_guard_walk",
+"speed": 12.0
+}]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "bw_apple_tree",
+    "x": 154,
+    "y": 905,
+    "scale": 0.96
+  },
+  {
+    "id": "bw_scarecrow",
+    "x": 1785,
+    "y": 343,
+    "scale": 0.91
+  },
+  {
+    "id": "bw_fence",
+    "x": 276,
+    "y": 877,
+    "scale": 0.88
+  },
+  {
+    "id": "bw_bush",
+    "x": 553,
+    "y": 200,
+    "scale": 0.78
+  },
+  {
+    "id": "bw_bush",
+    "x": 1026,
+    "y": 672,
+    "scale": 0.76
+  },
+  {
+    "id": "bw_bush",
+    "x": 1795,
+    "y": 543,
+    "scale": 0.86
+  },
+  {
+    "id": "bw_bush",
+    "x": 308,
+    "y": 617,
+    "scale": 0.76
+  },
+  {
+    "id": "bw_bush",
+    "x": 1224,
+    "y": 172,
+    "scale": 0.55
+  },
+  {
+    "id": "bw_rocks",
+    "x": 917,
+    "y": 604,
+    "scale": 0.77
+  },
+  {
+    "id": "bw_rocks",
+    "x": 1832,
+    "y": 790,
+    "scale": 0.66
+  },
+  {
+    "id": "bw_rocks",
+    "x": 746,
+    "y": 886,
+    "scale": 0.89
+  },
+  {
+    "id": "bw_rocks",
+    "x": 90,
+    "y": 246,
+    "scale": 0.9
+  },
+  {
+    "id": "bw_berries",
+    "x": 413,
+    "y": 894,
+    "scale": 0.65
+  },
+  {
+    "id": "bw_mushrooms",
+    "x": 352,
+    "y": 676,
+    "scale": 0.58
+  },
+  {
+    "id": "bw_bush",
+    "x": 65,
+    "y": 638,
+    "scale": 0.9
+  },
+  {
+    "id": "bw_fence",
+    "x": 935,
+    "y": 851,
+    "scale": 0.69
+  },
+  {
+    "id": "bw_berries",
+    "x": 877,
+    "y": 878,
+    "scale": 0.72
+  },
+  {
+    "id": "bw_mushrooms",
+    "x": 489,
+    "y": 245,
+    "scale": 0.47
+  },
+  {
+    "id": "bw_bush",
+    "x": 1445,
+    "y": 297,
+    "scale": 0.53
+  },
+  {
+    "id": "bw_mushrooms",
+    "x": 1648,
+    "y": 599,
+    "scale": 0.47
+  },
+  {
+    "id": "bw_flag_loop",
+    "x": 1837,
+    "y": 837,
+    "scale": 1
+  },
+  {
+    "id": "bw_flag_loop",
+    "x": 1840,
+    "y": 939,
+    "scale": 0.87
+  },
+  {
+    "id": "bw_fence",
+    "x": 1770,
+    "y": 385,
+    "scale": 0.87
+  },
+  {
+    "id": "bw_butterfly",
+    "x": 360,
+    "y": 278,
+    "scale": 0.47
+  },
+  {
+    "id": "bw_butterfly",
+    "x": 704.02,
+    "y": 406.73,
+    "scale": 0.47
+  },
+  {
+    "id": "bw_butterfly",
+    "x": 1014.01,
+    "y": 526.51,
+    "scale": 0.47
+  },
+  {
+    "id": "bw_butterfly",
+    "x": 1287.21,
+    "y": 653.18,
+    "scale": 0.47
+  },
+  {
+    "id": "bw_butterfly",
+    "x": 1554.7,
+    "y": 269.23,
+    "scale": 0.47
+  }
+]
